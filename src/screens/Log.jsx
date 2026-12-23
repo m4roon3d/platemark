@@ -172,7 +172,7 @@ export function Product({ person }) {
     <>
       <Head title={p.name} sub={p.brand} />
       <main>
-        {bad.length > 0 && <Note tone="bad"><b>Contains {bad.join(' and ').toLowerCase()}.</b> You asked to avoid this.{!p.portions && ' Check the pack.'}</Note>}
+        {bad.length > 0 && <Note tone="bad"><b>{p.portions ? 'Usually has' : 'Contains'} {bad.join(' and ').toLowerCase()}.</b> You asked to avoid this.{!p.portions && ' Check the pack.'}</Note>}
         <h2>How much did you have?</h2>
         <div className="chips">{sizes.map(([l, v]) => <button key={l} type="button" aria-pressed={g === v} onClick={() => setG(v)}>{l}</button>)}</div>
         {g ? <div className="between"><b style={{ fontSize: 40, lineHeight: 1 }}>{show(at('kcal'), 'kcal')} kcal</b><Stepper name={u} value={g} unit={u} step={5} onChange={(v) => setG(Math.max(5, v))} /></div> : <p className="mut" style={{ margin: 0 }}>The database doesn’t give a serving size, so pick the closest one. You can fine-tune it after. It has {show(p.per100.kcal, 'kcal')} kcal per 100 {u}.</p>}

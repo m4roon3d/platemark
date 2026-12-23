@@ -57,7 +57,7 @@ const KEYS = ['kcal', 'protein', 'carbs', 'fat', 'fibre', 'sodium', 'iron', 'cal
 export const FOODS = ROWS.trim().split('\n').map((l) => {
   const [name, cuisine, unit, grams, ...r] = l.split('|');
   const known = CORE[name], per = known ? Object.fromEntries(NUTRIENTS.map((n, i) => [n.id, known[1][i]]).filter(([, v]) => v != null).map(([k, v]) => [k, (v * grams) / 100])) : Object.fromEntries(KEYS.map((k, i) => [k, +r[i]]));
-  return { name, cuisine, unit, grams: +grams, per, art: r[KEYS.length], source: 'platemark', src: known ? known[0] : 3 };
+  return { name, cuisine, unit, grams: +grams, per, art: r[KEYS.length], source: 'platemark', src: known ? known[0] : 3, made: known?.[2] };
 });
 export const CUISINE_ART = { Indian: 'thali', Italian: 'pizza', Japanese: 'ramen', Mexican: 'tacos', Thai: 'curry', Lebanese: 'mezze', Chinese: 'steamer', Greek: 'salad', Vietnamese: 'pho', Korean: 'bibimbap', Ethiopian: 'injera', Spanish: 'paella' };
 export const artFor = (cuisine) => CUISINE_ART[cuisine] || 'mezze';

@@ -159,7 +159,7 @@ src_js = open(os.path.join(HERE, '..', 'src', 'lib', 'foods.js'), encoding='utf-
 for name in re.findall(r'^([^|\n`]+)\|[A-Z]', src_js, re.M):
     want_n, want_s = CORE.get(name, (name, 3))
     hit = [f for f in final if f[3] == want_s and f[0].lower().startswith(want_n.lower())]; hit.sort(key=lambda f: len(f[0]))
-    if hit: core[name] = [hit[0][3], hit[0][4]]
+    if hit: core[name] = [hit[0][3], hit[0][4]] + hit[0][7:8]
     else: print('no source for', name)
 json.dump(core, open(os.path.join(OUT, 'core.json'), 'w'), separators=(',', ':'))
 print(dict(log)); print('foods', len(final), collections.Counter(SRC[f[3]] for f in final), 'KB', os.path.getsize(os.path.join(OUT, 'foods.json')) // 1024)

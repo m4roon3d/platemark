@@ -106,11 +106,14 @@ export function cleanRecipe(r) {
   return { id: String(r.id || ''), name: String(r.name).slice(0, 80), cuisine: String(r.cuisine || 'Everyday').slice(0, 20), serves: n(r.serves, 100) || 1, oilTbsp: n(r.oilTbsp, 40), cookedG: n(r.cookedG, 50000), portionG: n(r.portionG, 5000) || 150, steps: String(r.steps || '').slice(0, 4000),
     ingredients: r.ingredients.filter((i) => i?.name).slice(0, 60).map((i) => ({ name: String(i.name).slice(0, 60), line: String(i.line || '').slice(0, 100), grams: n(i.grams, 20000), per100: i.per100 ? cleanPer(i.per100) : null })) };
 }
+/** Ingredients for one portion of a planned dish that has no recipe. */
+export const cleanBuy = (l) => { const b = (Array.isArray(l) ? l : []).filter((i) => i?.name).slice(0, 20).map((i) => ({ name: String(i.name).slice(0, 40), grams: Math.min(1000, Math.max(0, Number(i.grams) || 0)) })); return b.length ? b : undefined; };
 /** What to buy for planned recipes. `eaters` is how many people eat each planned meal. */
 export function shoppingList(plan, recipes, days, eaters) {
   const need = new Map(), without = [];
   for (const d of days) for (const p of plan[d] || []) {
     const r = recipes.find((x) => x.id === p.recipeId);
+    if (!r && p.buy?.length) { for (const i of p.buy) if (!/^(salt|water)$/i.test(i.name)) { const name = findIngredient(i.name)?.name || i.name[0].toUpperCase() + i.name.slice(1); need.set(name, (need.get(name) || 0) + i.grams * (p.qty || 1) * eaters); } continue; }
     if (!r) { without.push(p.name); continue; }
     const share = r.cookedG && r.portionG ? r.portionG / r.cookedG : 1 / r.serves, k = share * (p.qty || 1) * eaters;
     const add = (name, g) => need.set(name, (need.get(name) || 0) + g * k);

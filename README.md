@@ -6,6 +6,7 @@ Eat everything. Know what's in it. A food diary for people who love every cuisin
 - **Check** portions and oil before anything is saved. When platemark knows the dish, its own numbers replace the AI's.
 - **Passport:** a badge for every cuisine you try.
 - **Plan:** plan meals for the week, share a feast out over the other days, and get a shopping list.
+- **Plan my week for me:** say what you feel like and Gemini drafts the week. Code checks every dish, and nothing is saved until you agree.
 - **Recipes:** photograph, paste or build a family recipe, and get the numbers per portion.
 - **What should I eat?** Three ideas that fit your day and tastes. The app shows exactly what is sent to Gemini.
 - **Share:** send a recipe or a week's plan as a link. Everything is inside the link, so there's no server and no account.

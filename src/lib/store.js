@@ -1,7 +1,7 @@
 // Everything platemark knows, kept on this device. The Gemini key is stored apart and never leaves in a backup.
 import { useSyncExternalStore } from 'react';
 import { addDays, cleanPer, dayKey } from './nutrition';
-import { cleanRecipe } from './recipes';
+import { cleanBuy, cleanRecipe } from './recipes';
 const KEY = 'platemark.v1', AI = 'platemark.gemini.key';
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3);
 const EMPTY = () => ({ v: 1, people: [], active: null, log: [], water: {}, weights: {}, links: {}, dishes: [], recipes: [], plan: {}, feasts: {}, shop: { done: [], extra: [] }, ai: { calls: 0, in: 0, out: 0 } });
@@ -16,7 +16,7 @@ export function clean(raw) {
   out.log = arr(r.log).filter((e) => e?.id && ids.has(e.pid) && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.name && Number(e.qty) > 0).map((e) => ({ ...e, name: str(e.name, 80), qty: Number(e.qty), per: cleanPer(e.per) })).filter((e) => e.per.kcal != null).slice(-20000);
   out.water = obj(r.water); out.weights = obj(r.weights); out.links = obj(r.links);
   out.recipes = arr(r.recipes).map(cleanRecipe).filter((x) => x?.id).slice(0, 300);
-  out.plan = Object.fromEntries(Object.entries(obj(r.plan)).filter(([d]) => /^\d{4}-\d{2}-\d{2}$/.test(d)).map(([d, l]) => [d, arr(l).filter((x) => x?.id && x?.name && x?.per?.kcal != null).slice(0, 12)]));
+  out.plan = Object.fromEntries(Object.entries(obj(r.plan)).filter(([d]) => /^\d{4}-\d{2}-\d{2}$/.test(d)).map(([d, l]) => [d, arr(l).filter((x) => x?.id && x?.name && x?.per?.kcal != null).slice(0, 12).map((x) => ({ ...x, buy: cleanBuy(x.buy) }))]));
   out.feasts = obj(r.feasts); out.shop = { done: arr(r.shop?.done).map(String), extra: arr(r.shop?.extra).map(String).slice(0, 100) };
   out.ai = { calls: Number(r.ai?.calls) || 0, in: Number(r.ai?.in) || 0, out: Number(r.ai?.out) || 0 };
   out.dishes = arr(r.dishes).filter((d) => d?.name).slice(0, 300).map((d) => ({ ...d, name: str(d.name, 80), per: cleanPer(d.per) })).filter((d) => d.per.kcal != null);
@@ -68,7 +68,7 @@ export const getDraft = () => draft;
 export const saveRecipe = (r) => { const id = r.id || uid(); set((s) => ({ recipes: [{ ...r, id }, ...s.recipes.filter((x) => x.id !== id)] })); return id; };
 export const dropRecipe = (id) => set((s) => ({ recipes: s.recipes.filter((r) => r.id !== id) }));
 // The meal plan is shared by everyone on the device. Weeks that are long gone are cleared out.
-export const addPlan = (date, items, meal = 'dinner') => set((s) => { const old = addDays(dayKey(), -14); return { plan: { ...Object.fromEntries(Object.entries(s.plan).filter(([d]) => d >= old)), [date]: [...(s.plan[date] || []), ...items.map((i) => ({ id: uid(), meal, name: i.name, cuisine: i.cuisine || '', unit: i.unit, qty: i.qty || 1, grams: i.grams ?? null, per: cleanPer(i.per), recipeId: i.recipeId, source: i.source }))] } }; });
+export const addPlan = (date, items, meal = 'dinner') => set((s) => { const old = addDays(dayKey(), -14); return { plan: { ...Object.fromEntries(Object.entries(s.plan).filter(([d]) => d >= old)), [date]: [...(s.plan[date] || []), ...items.map((i) => ({ id: uid(), meal, name: i.name, cuisine: i.cuisine || '', unit: i.unit, qty: i.qty || 1, grams: i.grams ?? null, per: cleanPer(i.per), recipeId: i.recipeId, source: i.source, src: i.src, made: i.made, checked: i.checked, buy: i.recipeId ? undefined : cleanBuy(i.buy) }))] } }; });
 export const dropPlan = (date, id) => set((s) => ({ plan: { ...s.plan, [date]: (s.plan[date] || []).filter((p) => p.id !== id) } }));
 export const setFeast = (date, size) => set((s) => { const mine = { ...s.feasts[s.active] }; if (size) mine[date] = { size, from: dayKey() < date ? dayKey() : date }; else delete mine[date]; return { feasts: { ...s.feasts, [s.active]: mine } }; });
 export const setShop = (fn) => set((s) => ({ shop: { ...s.shop, ...fn(s.shop) } }));

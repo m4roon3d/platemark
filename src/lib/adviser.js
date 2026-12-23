@@ -3,7 +3,7 @@ import { artFor } from './foods';
 import { addDays, cleanPer, num } from './nutrition';
 import { ground } from './online';
 import { contains } from './avoid';
-const HINT = { vitD: 'favour foods with vitamin D', b12: 'favour foods with vitamin B12', folate: 'favour leafy greens and pulses', iron: 'favour iron-rich food', sugars: 'keep added sugar low', satFat: 'keep saturated fat low', sodium: 'keep salt low', zinc: 'favour foods with zinc', magnesium: 'favour nuts, seeds and whole grains' };
+export const HINT = { vitD: 'favour foods with vitamin D', b12: 'favour foods with vitamin B12', folate: 'favour leafy greens and pulses', iron: 'favour iron-rich food', sugars: 'keep added sugar low', satFat: 'keep saturated fat low', sodium: 'keep salt low', zinc: 'favour foods with zinc', magnesium: 'favour nuts, seeds and whole grains' };
 /** Everything Gemini gets. No name, age, weight, or lab values; food hints only if the person switched them on. */
 export function brief({ s, person, day, today, wish }) {
   const mine = s.log.filter((e) => e.pid === person.id), n = {};

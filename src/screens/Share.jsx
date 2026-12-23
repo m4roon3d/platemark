@@ -20,14 +20,14 @@ export function Get({ arg, s, person, onSetup }) {
   const android = !native() && /Android/i.test(navigator.userAgent) && <a className="link" style={{ alignSelf: 'center' }} href={`intent://get/${arg}#Intent;scheme=platemark;package=com.m4roon3d.platemark;S.browser_fallback_url=${encodeURIComponent('https://github.com/m4roon3d/platemark/releases/tag/android-latest')};end`}>Open in the Android app</a>;
   const foot = (label, act) => <div className="foot"><button className="btn" onClick={person ? act : onSetup}>{person ? label : 'Set up platemark to add this'}</button></div>;
   const keep = (r) => alreadyHave(r, s.recipes)?.id || saveRecipe({ ...r, id: undefined });
-  const warn = (words) => { const bad = contains(words, person?.avoid); return bad.length > 0 && <Note tone="bad"><b>Contains {bad.join(' and ').toLowerCase()},</b> which you avoid.</Note>; };
+  const warn = (words, usual = true) => { const bad = contains(words, person?.avoid, { usual }); return bad.length > 0 && <Note tone="bad"><b>Contains {bad.join(' and ').toLowerCase()},</b> which you avoid.</Note>; };
   if (x.type === 'recipe') {
     const r = x.recipe, d = recipeDish(r), mine = alreadyHave(r, s.recipes);
     return (
       <>
         <Head title={r.name} sub="A recipe someone shared with you." onBack={home} />
         <main>
-          {warn([r.name, ...r.ingredients.map((i) => i.name)])}
+          {warn([r.name, ...r.ingredients.map((i) => i.name)], false)}
           <div className="facts">{[['kcal', 'kcal', ''], ['protein', 'protein', ' g'], ['carbs', 'carbs', ' g'], ['fat', 'fat', ' g'], ['fibre', 'fibre', ' g']].map(([k, l, u]) => <span key={k}><b>{show(d.per[k], k)}{u}</b>{l}</span>)}</div>
           <small>For one {d.unit}, as they worked it out.</small>
           <div className="between"><h2>Ingredients</h2><small>serves {r.serves}</small></div>

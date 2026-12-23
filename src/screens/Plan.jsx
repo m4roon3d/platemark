@@ -24,7 +24,7 @@ export function Plan({ s, person }) {
   const send = days.filter((d) => d >= today && s.plan[d]?.length);
   const share = async () => { try { const { url } = await shareWeek(s.plan, s.recipes, send); setMsg(await shareText(`Our meal plan on platemark:\n${url}`)); } catch { setMsg('That couldn’t be shared from this browser.'); } };
   const big = days.filter((d) => feasts[d]?.size), trimmed = Math.min(...days.filter((d) => !feasts[d]?.size).map((d) => dayGoal(base, feasts, d)));
-  const text = !big.length ? 'Tap a day to plan a bigger meal.' : trimmed < base.kcal ? `${big.map(long).join(' and ')} gets more. Other days drop to ${show(trimmed, 'kcal')} at the lowest.` : `${big.map(long).join(' and ')} gets more. The other days stay as they are.`;
+  const text = !big.length ? 'Tap a day to plan a bigger meal.' : trimmed < base.kcal ? `${big.map(long).join(' and ')} ${big.length > 1 ? 'get' : 'gets'} more. Other days drop to ${show(trimmed, 'kcal')} at the lowest.` : `${big.map(long).join(' and ')} ${big.length > 1 ? 'get' : 'gets'} more. The other days stay as they are.`;
   return (
     <>
       <Head onBack={null} title={weekOf(today).includes(start) ? 'This week' : 'Next week'} sub={base.hasCalorieGoal ? text : 'Plan dinners, and shop once.'}>
@@ -33,6 +33,7 @@ export function Plan({ s, person }) {
       </Head>
       <main>
         <div className="between"><button className="link" onClick={() => { setStart(addDays(start, weekOf(today).includes(start) ? 7 : -7)); setPick(null); }}>{weekOf(today).includes(start) ? 'Next week' : 'This week'}</button><button className="link" onClick={() => go('shopping')}>Shopping list</button></div>
+        <button className="btn" onClick={() => go('chef')}>Plan my week for me</button>
         {days.filter((d) => d >= today).map((d) => (
           <section className="day" key={d}><div className="between"><h2>{d === today ? 'Today' : long(d)}</h2><button className="pill" aria-label={`Plan a meal for ${long(d)}`} onClick={() => go(`add/plan-${d}`)}>Plan</button></div>
             {(s.plan[d] || []).map((p) => <div className="row" key={p.id}><Dish kind={artOf(p)} size={42} /><span className="grow"><b>{p.name}</b><small>{MEALS[p.meal]}, about {show(p.per.kcal * p.qty, 'kcal')} kcal</small></span>{p.recipeId && <button className="link" onClick={() => go(`recipe/${p.recipeId}`)}>Recipe</button>}<button className="link danger" aria-label={`Remove ${p.name}`} onClick={() => dropPlan(d, p.id)}>Remove</button></div>)}
@@ -92,7 +93,7 @@ function Edit({ r, setR, onSave }) {
   const [q, setQ] = useState(''), up = (x) => setR({ ...r, ...x }), all = recipeTotals(r), d = recipeDish(r);
   const ing = (i, x) => up({ ingredients: r.ingredients.map((y, j) => (j === i ? { ...y, ...x } : y)) }), missing = r.ingredients.filter((i) => !i.grams).length;
   const nf = (k, label) => <label className="f">{label}<input inputMode="decimal" value={r[k] || ''} onChange={(e) => up({ [k]: num(e.target.value) || 0 })} /></label>;
-  const own = q ? searchIngredients(q) : [], hits = [...own, ...(q.trim().length > 1 ? searchFoods(q, { raw: true, max: 8 }).map(asIngredient) : [])].slice(0, 10);
+  const own = q ? searchIngredients(q) : [], hits = [...own, ...(q.trim().length > 1 ? searchFoods(q, { raw: true, max: 8 }).map(asIngredient) : [])].filter((x, i, a) => a.findIndex((y) => y.name === x.name) === i).slice(0, 10);
   const ok = r.name.trim() && r.ingredients.some((i) => i.grams > 0) && all.kcal > 0;
   return (
     <>
@@ -120,7 +121,7 @@ function Edit({ r, setR, onSave }) {
 function View({ r, person, onEdit }) {
   const d = recipeDish(r), [n, setN] = useState(r.serves), [when, setWhen] = useState(false), [sure, setSure] = useState(false), k = n / r.serves, today = dayKey(), [msg, setMsg] = useState('');
   const share = async () => { try { setMsg(await shareText(`${r.name}, on platemark:\n${await shareRecipe(r)}`)); } catch { setMsg('That couldn’t be shared from this browser.'); } };
-  const bad = contains([r.name, ...r.ingredients.map((i) => i.name)], person.avoid);
+  const bad = contains([r.name, ...r.ingredients.map((i) => i.name)], person.avoid, { usual: false });
   return (
     <>
       <Head title={r.name} sub={`${r.cuisine}. One ${d.unit}:`} right={<button className="link" onClick={onEdit}>Edit</button>} />
@@ -146,7 +147,7 @@ export function Shopping({ s }) {
   const share = async () => setMsg(await shareText(`Shopping list\n${left.map((i) => `- ${i.t}`).join('\n')}`));
   return (
     <>
-      <Head title="Shopping list" sub={all.length ? `${left.length} left, for the next 7 days.` : 'Fills itself from the recipes you plan.'} />
+      <Head title="Shopping list" sub={all.length ? `${left.length} left, for the next 7 days.` : 'Fills itself from the meals you plan.'} />
       <main>
         <div className="between"><b style={{ fontWeight: 600 }}>Cooking for</b><Stepper name="people" value={eaters} unit={eaters === 1 ? 'person' : 'people'} step={1} onChange={(v) => setEaters(Math.max(1, v))} /></div>
         <div className="list">{all.map((i) => { const on = s.shop.done.includes(i.k); return <label className="row" style={{ cursor: 'pointer' }} key={i.k}><input type="checkbox" style={{ width: 24, height: 24, accentColor: '#2A1438' }} checked={on} onChange={() => setShop((x) => ({ done: on ? x.done.filter((y) => y !== i.k) : [...x.done, i.k] }))} /><span className="grow" style={{ textDecoration: on ? 'line-through' : 'none' }}>{i.t}</span>{i.x && <button className="link danger" onClick={() => setShop((x) => ({ extra: x.extra.filter((y) => y !== i.x), done: x.done.filter((y) => y !== i.k) }))}>Remove</button>}</label>; })}</div>
