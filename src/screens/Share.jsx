@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { contains } from '../lib/avoid';
 import { dayKey, MEALS, show } from '../lib/nutrition';
-import { askToNotify, canNotify, native } from '../lib/phone';
-import { calendarFile, anyOn, settings, WATER } from '../lib/reminders';
+import { askOnTime, askToNotify, canNotify, native, onTime, testIn } from '../lib/phone';
+import { calendarFile, anyOn, settings, upcoming, WATER } from '../lib/reminders';
 import { recipeDish } from '../lib/recipes';
 import { addPlan, saveRecipe, updatePerson } from '../lib/store';
 import { alreadyHave, open } from '../lib/share';
@@ -64,9 +64,12 @@ export function Get({ arg, s, person, onSetup }) {
 }
 
 const Tick = ({ label, on, onChange }) => <input type="checkbox" aria-label={label} style={{ width: 26, height: 26, accentColor: '#2A1438' }} checked={on} onChange={(e) => onChange(e.target.checked)} />;
-export function Reminders({ person }) {
-  const r = settings(person), [denied, setDenied] = useState(false), [failed, setFailed] = useState(false), app = native();
-  useEffect(() => { if (app && anyOn(person)) canNotify().then((ok) => setDenied(!ok), () => setFailed(true)); }, []);
+const clock = (d) => d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+export function Reminders({ s, person }) {
+  const r = settings(person), [denied, setDenied] = useState(false), [failed, setFailed] = useState(false), app = native(), [exact, setExact] = useState(true), [test, setTest] = useState('');
+  const next = app && !denied && upcoming({ ...s, people: [person] })[0];
+  const tryIt = async () => { setFailed(false); try { if (!(await askToNotify())) { setDenied(true); return; } setDenied(false); await testIn(60); setTest(`Coming at about ${clock(new Date(Date.now() + 60000))}. Lock your phone or go to your Home screen now, and wait for it.`); } catch { setFailed(true); } };
+  useEffect(() => { if (app) onTime().then(setExact, () => {}); if (app && anyOn(person)) canNotify().then((ok) => setDenied(!ok), () => setFailed(true)); }, []);
   const put = async (patch, turningOn) => {
     if (app && turningOn) { let ok; setFailed(false); try { ok = await askToNotify(); } catch { setFailed(true); return; } setDenied(!ok); if (!ok) return; }
     updatePerson(person.id, { remind: { ...person.remind, ...patch } });
@@ -77,11 +80,15 @@ export function Reminders({ person }) {
       <main>
         {failed && <Note tone="bad"><span role="alert">Your phone didn’t answer, so nothing was changed. Close platemark, open it again and retry.</span></Note>}
         {denied && <Note tone="bad"><b>Notifications are off for platemark.</b> Turn them on in your phone’s Settings, under Apps, then platemark.</Note>}
+        {!exact && !denied && <Note tone="warm"><b>Reminders could be up to an hour late.</b> To get them on time, allow alarms for platemark.<br /><button className="link" onClick={() => askOnTime().then(setExact, () => setFailed(true))}>Allow on-time reminders</button></Note>}
         <div className="list">
           {Object.entries(r.meals).map(([m, v]) => <div className="row" key={m}><b className="grow">{MEALS[m]}</b><input className="in" type="time" aria-label={`${MEALS[m]} time`} style={{ width: 124, margin: 0, minHeight: 44, padding: '0 8px' }} value={v.at} onChange={(e) => e.target.value && put({ [m]: { ...v, at: e.target.value } })} /><Tick label={`Remind me about ${m}`} on={v.on} onChange={(on) => put({ [m]: { ...v, on } }, on)} /></div>)}
           <div className="row"><span className="grow"><b>Water</b><small>{WATER.length} times between {WATER[0]} and {WATER.at(-1)}{app ? ', until you’ve had 8 glasses' : ''}</small></span><Tick label="Remind me to drink water" on={r.water} onChange={(on) => put({ water: on }, on)} /></div>
         </div>
-        {app ? <><small>They can arrive a few minutes late, because Android groups them to save battery. If you don’t open platemark for a week, they stop until you do.</small></>
+        {app ? <>{next && <Note><b>Next one:</b> {next.at.toDateString() === new Date().toDateString() ? 'today' : next.at.toLocaleDateString('en-IN', { weekday: 'long' })} at {clock(next.at)}</Note>}
+          <button className="btn alt" onClick={tryIt}>Test it in one minute</button>{test && <small role="status">{test}</small>}
+          <small>If you don’t open platemark for a week, reminders stop until you do.</small>
+          <details><summary>Not arriving?</summary><div style={{ display: 'grid', gap: 8 }}><span>Some phones, such as vivo, Xiaomi, Oppo and OnePlus, stop apps in the background. Search your phone’s Settings for these, and allow platemark in each one it has:</span><ul style={{ margin: 0, paddingLeft: 20 }}><li>Autostart</li><li>Background power consumption</li></ul><span>Then run the test again.</span></div></details></>
           : <><button className="btn" disabled={!anyOn(person)} onClick={() => download('platemark-reminders.ics', calendarFile(person), 'text/calendar')}>Add to my calendar</button><small>A website can’t remind you while it’s closed, so this makes daily events for your phone’s calendar. They won’t know what you’ve already added. To change or stop them, edit them in the calendar. The Android app has reminders built in.</small></>}
       </main>
     </>
