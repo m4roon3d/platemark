@@ -65,16 +65,17 @@ export function Get({ arg, s, person, onSetup }) {
 
 const Tick = ({ label, on, onChange }) => <input type="checkbox" aria-label={label} style={{ width: 26, height: 26, accentColor: '#2A1438' }} checked={on} onChange={(e) => onChange(e.target.checked)} />;
 export function Reminders({ person }) {
-  const r = settings(person), [denied, setDenied] = useState(false), app = native();
-  useEffect(() => { if (app && anyOn(person)) canNotify().then((ok) => setDenied(!ok)); }, []);
+  const r = settings(person), [denied, setDenied] = useState(false), [failed, setFailed] = useState(false), app = native();
+  useEffect(() => { if (app && anyOn(person)) canNotify().then((ok) => setDenied(!ok), () => setFailed(true)); }, []);
   const put = async (patch, turningOn) => {
-    if (app && turningOn) { const ok = await askToNotify().catch(() => false); setDenied(!ok); if (!ok) return; }
+    if (app && turningOn) { let ok; setFailed(false); try { ok = await askToNotify(); } catch { setFailed(true); return; } setDenied(!ok); if (!ok) return; }
     updatePerson(person.id, { remind: { ...person.remind, ...patch } });
   };
   return (
     <>
       <Head title="Reminders" sub={app ? 'Quiet if you’ve already added the meal.' : 'Pick your times, then add them to your calendar.'} />
       <main>
+        {failed && <Note tone="bad"><span role="alert">Your phone didn’t answer, so nothing was changed. Close platemark, open it again and retry.</span></Note>}
         {denied && <Note tone="bad"><b>Notifications are off for platemark.</b> Turn them on in your phone’s Settings, under Apps, then platemark.</Note>}
         <div className="list">
           {Object.entries(r.meals).map(([m, v]) => <div className="row" key={m}><b className="grow">{MEALS[m]}</b><input className="in" type="time" aria-label={`${MEALS[m]} time`} style={{ width: 124, margin: 0, minHeight: 44, padding: '0 8px' }} value={v.at} onChange={(e) => e.target.value && put({ [m]: { ...v, at: e.target.value } })} /><Tick label={`Remind me about ${m}`} on={v.on} onChange={(on) => put({ [m]: { ...v, on } }, on)} /></div>)}

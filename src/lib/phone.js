@@ -4,14 +4,16 @@ import { anyOn, upcoming } from './reminders';
 import { codeIn } from './share';
 import { go } from '../ui';
 export const native = () => !!window.Capacitor?.isNativePlatform?.();
-const plugin = async () => (await import('@capacitor/local-notifications')).LocalNotifications;
-export async function askToNotify() { const L = await plugin(); return (await L.requestPermissions()).display === 'granted'; }
-export async function canNotify() { const L = await plugin(); return (await L.checkPermissions()).display === 'granted'; }
+// Always unpack { LocalNotifications } from this. A Capacitor plugin must never be what a promise resolves to:
+// it answers to every method name, "then" included, so awaiting one waits for ever.
+const plugin = () => import('@capacitor/local-notifications');
+export async function askToNotify() { const { LocalNotifications: L } = await plugin(); return (await L.requestPermissions()).display === 'granted'; }
+export async function canNotify() { const { LocalNotifications: L } = await plugin(); return (await L.checkPermissions()).display === 'granted'; }
 let queue = Promise.resolve(), timer, last = '';
 async function apply() {
   const s = get(), list = upcoming(s), now = JSON.stringify(list.map((n) => [+n.at, n.title, n.body]));
   if (now === last) return;
-  const L = await plugin(), { notifications } = await L.getPending();
+  const { LocalNotifications: L } = await plugin(), { notifications } = await L.getPending();
   if (notifications.length) await L.cancel({ notifications: notifications.map((n) => ({ id: n.id })) });
   // Checked only when there's something to send, so nobody is asked for a permission they don't need.
   if (list.length && await canNotify()) await L.schedule({ notifications: list.map(({ at, ...n }) => ({ ...n, schedule: { at, allowWhileIdle: true }, isExactNotification: false, autoCancel: true })) });
@@ -24,7 +26,7 @@ export function startPhone() {
   subscribe(soon); if (get().people.some(anyOn)) soon();
   const open = (url) => { const c = codeIn(url || ''); if (c) go(`get/${c}`); };
   import('@capacitor/app').then(({ App }) => { App.addListener('appUrlOpen', (e) => open(e.url)); App.getLaunchUrl().then((r) => open(r?.url)); App.addListener('resume', () => { last = ''; if (get().people.some(anyOn)) soon(); }); }).catch(() => {});
-  plugin().then((L) => L.addListener('localNotificationActionPerformed', ({ notification: { extra } }) => { if (get().people.some((p) => p.id === extra?.pid)) set(() => ({ active: extra.pid })); go(extra?.route === 'add' ? 'add' : ''); })).catch(() => {});
+  plugin().then(({ LocalNotifications: L }) => L.addListener('localNotificationActionPerformed', ({ notification: { extra } }) => { if (get().people.some((p) => p.id === extra?.pid)) set(() => ({ active: extra.pid })); go(extra?.route === 'add' ? 'add' : ''); })).catch(() => {});
 }
 export async function shareText(text) {
   try {

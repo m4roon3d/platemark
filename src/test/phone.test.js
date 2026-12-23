@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from 'vitest';
 const L = { pending: [], ok: true, checkPermissions: async () => ({ display: L.ok ? 'granted' : 'denied' }), getPending: async () => ({ notifications: L.pending }), cancel: vi.fn(async ({ notifications: n }) => { L.pending = L.pending.filter((p) => !n.some((x) => x.id === p.id)); }), schedule: vi.fn(async ({ notifications: n }) => { L.pending.push(...n); }) };
-vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: L }));
+vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: new Proxy(L, { get: (o, k) => (k in o ? o[k] : () => Promise.reject(new Error(`${String(k)} is not implemented`))) }) })); // like the real one, answers to any name
 it('replaces, quietens and clears scheduled reminders', async () => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 23, 12) });
   const { syncReminders } = await import('../lib/phone'), { addEntries, addPerson, updatePerson } = await import('../lib/store');
