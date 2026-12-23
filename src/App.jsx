@@ -1,20 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { get, saveFailed, useStore } from './lib/store';
-import { go, I, Icon } from './ui';
+import { afterSetup, go, I, Icon } from './ui';
 import Setup from './screens/Setup';
 import { Nutrients, Passport, Today, Trends } from './screens/Main';
 import { Add, Barcode, Check, Menu, Product, Scan } from './screens/Log';
 import { Ideas, Plan, Recipe, Recipes, Shopping } from './screens/Plan';
+import { Get, Reminders } from './screens/Share';
 import { Connections, Key, You } from './screens/You';
 
 const TABS = [['', 'Today'], ['plan', 'Plan'], ['scan', 'Scan'], ['passport', 'Passport'], ['trends', 'Trends']];
-const SCREENS = { '': Today, passport: Passport, trends: Trends, you: You, nutrients: Nutrients, add: Add, scan: Scan, barcode: Barcode, product: Product, check: Check, menu: Menu, connections: Connections, key: Key, setup: Setup, plan: Plan, recipes: Recipes, recipe: Recipe, shopping: Shopping, ideas: Ideas };
+const SCREENS = { '': Today, passport: Passport, trends: Trends, you: You, nutrients: Nutrients, add: Add, scan: Scan, barcode: Barcode, product: Product, check: Check, menu: Menu, connections: Connections, key: Key, setup: Setup, plan: Plan, recipes: Recipes, recipe: Recipe, shopping: Shopping, ideas: Ideas, get: Get, reminders: Reminders };
 const read = () => { const [name, arg] = location.hash.replace(/^#\/?/, '').split('/'); return { name: SCREENS[name] ? name : '', arg }; };
 
 export default function App() {
   const s = useStore();
   const [r, setR] = useState(read);
   useEffect(() => { const f = () => { setR(read()); window.scrollTo(0, 0); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  const [joining, setJoining] = useState(false);
+  if (!s.people.length && r.name === 'get' && !joining) return <div className="app"><Get key={r.arg} arg={r.arg} s={s} onSetup={() => { afterSetup.to = `get/${r.arg}`; setJoining(true); }} /></div>;
   if (!s.people.length) return <div className="app"><Setup first /></div>;
   const S = SCREENS[r.name], tab = TABS.some(([k]) => k === r.name && k !== 'scan');
   return (

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { STACKED } from '../lib/brand';
 import { dayKey, GOALS, num, show, targets } from '../lib/nutrition';
 import { addPerson, addWeight, get, updatePerson } from '../lib/store';
-import { Art, back, Chips, go, Head, Note, Seg } from '../ui';
+import { afterSetup, Art, back, Chips, go, Head, Note, Seg } from '../ui';
 
 export const AVOID = ['Meat', 'Pork', 'Beef', 'Fish', 'Eggs', 'Milk', 'Gluten', 'Peanuts', 'Nuts', 'Shellfish', 'Soy', 'Sesame'];
 export default function Setup({ first, arg }) {
@@ -39,7 +39,7 @@ export default function Setup({ first, arg }) {
     </>
   );
   const q = { ...p, name: p.name.trim(), weightKg: num(p.weightKg), heightCm: num(p.heightCm), age: num(p.age), pregnant: p.sex !== 'male' && !!p.pregnant }, t = targets(q);
-  const save = () => { if (old) updatePerson(old.id, q); else addPerson(q); if (old?.weightKg !== q.weightKg) addWeight(dayKey(), q.weightKg); go('', true); };
+  const save = () => { if (old) updatePerson(old.id, q); else addPerson(q); if (old?.weightKg !== q.weightKg) addWeight(dayKey(), q.weightKg); go(afterSetup.to, true); afterSetup.to = ''; };
   return (
     <>
       <Head title="What do you want from food?" onBack={prev} />

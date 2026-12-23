@@ -4,18 +4,19 @@ import { readBackupFile, readMedfolio, readRepwise } from '../lib/links';
 import { show } from '../lib/nutrition';
 import { useDay } from './Main';
 import { testKey } from '../lib/online';
+import { anyOn } from '../lib/reminders';
 import { aiKey, dropLink, exportJson, importJson, linked, removePerson, saveAiKey, saveLink, set, updatePerson } from '../lib/store';
 import { Art, back, go, Head, Note } from '../ui';
 
 const native = () => !!window.Capacitor?.isNativePlatform?.();
 const local = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
-async function download(name, text) {
+export async function download(name, text, type = 'application/json') {
   if (native()) {
     const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')]);
     const f = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
     return Share.share({ title: name, files: [f.uri] }).catch(() => {});
   }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 const Row = ({ t, v, onClick }) => <button className="row" onClick={onClick}><b className="grow">{t}</b><span className="mut">{v}</span></button>;
 
@@ -31,6 +32,7 @@ export function You({ s, person }) {
           <Row t="Details and goal" v="Change" onClick={() => go(`setup/${person.id}`)} />
           <Row t="Repwise and medfolio" v={on.length ? on.map((a) => APPS[a].name).join(' and ') : 'Not connected'} onClick={() => go('connections')} />
           <Row t="My recipes" v={s.recipes.length || 'None yet'} onClick={() => go('recipes')} />
+          <Row t="Reminders" v={anyOn(person) ? 'On' : 'Off'} onClick={() => go('reminders')} />
           <Row t="Gemini key" v={aiKey() ? 'Added' : 'Not added'} onClick={() => go('key')} />
         </div>
         <h2>People on this device</h2>

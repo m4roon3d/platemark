@@ -10,6 +10,8 @@ import { dayGoal, SIZES, weekOf } from '../lib/week';
 import { artOf, Dish, go, Head, Note, Seg, Stepper } from '../ui';
 import { Busy, NeedKey } from './Log';
 import { useDay } from './Main';
+import { shareText } from '../lib/phone';
+import { codeIn, shareRecipe, shareWeek } from '../lib/share';
 
 const long = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-IN', { weekday: 'long' });
 const short = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-IN', { weekday: 'short' });
@@ -17,7 +19,9 @@ const short = (d) => new Date(`${d}T12:00`).toLocaleDateString('en-IN', { weekda
 export function Plan({ s, person }) {
   const today = dayKey(), [start, setStart] = useState(today), [pick, setPick] = useState(null), day = useDay(s, person);
   const days = weekOf(start), feasts = s.feasts[person.id] || {}, base = day.base, goals = days.map((d) => dayGoal(base, feasts, d)), top = Math.max(...goals, base.kcal * 1.3);
-  const eaten = (d) => totals(day.log.filter((e) => e.date === d)).sum.kcal || 0, sel = pick && pick >= today ? pick : null;
+  const eaten = (d) => totals(day.log.filter((e) => e.date === d)).sum.kcal || 0, sel = pick && pick >= today ? pick : null, [msg, setMsg] = useState('');
+  const send = days.filter((d) => d >= today && s.plan[d]?.length);
+  const share = async () => { try { const { url } = await shareWeek(s.plan, s.recipes, send); setMsg(await shareText(`Our meal plan on platemark:\n${url}`)); } catch { setMsg('That couldn’t be shared from this browser.'); } };
   const big = days.filter((d) => feasts[d]?.size), trimmed = Math.min(...days.filter((d) => !feasts[d]?.size).map((d) => dayGoal(base, feasts, d)));
   const text = !big.length ? 'Tap a day to plan a bigger meal.' : trimmed < base.kcal ? `${big.map(long).join(' and ')} gets more. Other days drop to ${show(trimmed, 'kcal')} at the lowest.` : `${big.map(long).join(' and ')} gets more. The other days stay as they are.`;
   return (
@@ -34,6 +38,7 @@ export function Plan({ s, person }) {
           </section>))}
         <button className="btn alt" onClick={() => go('ideas')}>What should I eat?</button>
         <button className="btn alt" onClick={() => go('recipes')}>My recipes</button>
+        {send.length > 0 && <><button className="btn alt" onClick={share}>Share this plan</button><small role="status">{msg || 'Sends the meals and their recipes as a link. Your goals and food diary aren’t in it.'}</small></>}
         {s.people.length > 1 && <small>Meals are shared by everyone on this device. Big days are only for {person.name}.</small>}
       </main>
     </>
@@ -62,7 +67,7 @@ export function Recipe({ arg, s, person }) {
 }
 
 function Import({ onDone }) {
-  const [text, setText] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false), file = useRef(), has = !!aiKey();
+  const [text, setText] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false), file = useRef(), has = !!aiKey(), code = codeIn(text);
   const read = async (o) => { setErr(''); setBusy(true); try { const x = await askGemini({ mode: 'recipe', key: aiKey(), parse: recipeFromAi, ...o }); countAi(x.tokens); onDone({ ...BLANK, ...x.recipe, vague: x.oilVague, oilTbsp: x.oilVague ? 2 : 0 }); } catch (e) { setErr(e.message); setBusy(false); } };
   const photo = async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; let p; try { p = await shrink(f); } catch { setErr('That photo couldn’t be opened. Try another one.'); return; } read({ photo: p }); };
   if (busy) return <Busy text="Reading the recipe" />;
@@ -72,8 +77,9 @@ function Import({ onDone }) {
       <main>
         {!has && <NeedKey what="Reading a recipe" />}{err && <Note tone="bad"><span role="alert">{err}</span></Note>}
         <button className="btn" disabled={!has} onClick={() => file.current.click()}>Photograph the recipe</button><input ref={file} hidden type="file" accept="image/*" onChange={photo} aria-label="Recipe photo" />
-        <label className="f">Or paste it<textarea rows="6" value={text} maxLength={6000} onChange={(e) => setText(e.target.value)} /></label>
-        <button className="btn alt" disabled={!has || text.trim().length < 15} onClick={() => read({ text })}>Read this text</button>
+        <label className="f">Or paste it, or a platemark link from a friend<textarea rows="6" value={text} maxLength={20000} onChange={(e) => setText(e.target.value)} /></label>
+        {code && <button className="btn" onClick={() => go(`get/${code}`)}>Open this platemark link</button>}
+        <button className="btn alt" disabled={!has || !!code || text.trim().length < 15} onClick={() => read({ text })}>Read this text</button>
         <button className="link" onClick={() => onDone(BLANK)}>Build it from ingredients myself</button>
       </main>
     </>
@@ -109,7 +115,8 @@ function Edit({ r, setR, onSave }) {
 }
 
 function View({ r, person, onEdit }) {
-  const d = recipeDish(r), [n, setN] = useState(r.serves), [when, setWhen] = useState(false), [sure, setSure] = useState(false), k = n / r.serves, today = dayKey();
+  const d = recipeDish(r), [n, setN] = useState(r.serves), [when, setWhen] = useState(false), [sure, setSure] = useState(false), k = n / r.serves, today = dayKey(), [msg, setMsg] = useState('');
+  const share = async () => { try { setMsg(await shareText(`${r.name}, on platemark:\n${await shareRecipe(r)}`)); } catch { setMsg('That couldn’t be shared from this browser.'); } };
   const bad = contains([r.name, ...r.ingredients.map((i) => i.name)], person.avoid);
   return (
     <>
@@ -121,6 +128,7 @@ function View({ r, person, onEdit }) {
         <div className="list">{r.ingredients.map((i, j) => <div className="row" style={{ minHeight: 42 }} key={j}><b className="grow">{i.name}</b><span>{i.grams ? `${show(i.grams * k, 'kcal')} g` : 'to taste'}</span></div>)}{r.oilTbsp > 0 && <div className="row" style={{ minHeight: 42 }}><b className="grow">Oil or ghee</b><span>{+(r.oilTbsp * k).toFixed(1)} tbsp</span></div>}</div>
         {r.steps && <><h2>Method</h2><p style={{ margin: 0, whiteSpace: 'pre-line' }}>{r.steps}</p></>}
         {when && <><h2>Which day?</h2><div className="chips">{Array.from({ length: 7 }, (_, i) => addDays(today, i)).map((x) => <button key={x} onClick={() => { addPlan(x, [d]); go('plan', true); }}>{x === today ? 'Today' : long(x)}</button>)}</div></>}
+        <button className="btn alt" onClick={share}>Share this recipe</button>{msg && <small role="status">{msg}</small>}
         {sure ? <Note tone="bad"><b>Delete this recipe?</b> Meals you’ve already logged stay.<div className="chips" style={{ marginTop: 8 }}><button onClick={() => { dropRecipe(r.id); go('recipes', true); }}>Delete</button><button onClick={() => setSure(false)}>Keep</button></div></Note> : <button className="link danger" onClick={() => setSure(true)}>Delete recipe</button>}
       </main>
       <div className="foot" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}><button className="btn alt" onClick={() => setWhen(!when)}>Plan it</button><button className="btn" onClick={() => { setDraft({ items: [d] }); go('check'); }}>I ate this</button></div>
@@ -132,7 +140,7 @@ export function Shopping({ s }) {
   const today = dayKey(), days = Array.from({ length: 7 }, (_, i) => addDays(today, i)), [eaters, setEaters] = useState(s.people.length), [add, setAdd] = useState(''), [msg, setMsg] = useState('');
   const { items, without } = shoppingList(s.plan, s.recipes, days, eaters), all = [...items.map((i) => ({ k: i.name, t: i.grams ? `${i.name}, ${show(i.grams, 'kcal')} g` : i.name })), ...s.shop.extra.map((x) => ({ k: `+${x}`, t: x, x }))];
   const left = all.filter((i) => !s.shop.done.includes(i.k));
-  const share = async () => { const text = `Shopping list\n${left.map((i) => `- ${i.t}`).join('\n')}`; try { if (window.Capacitor?.isNativePlatform?.()) await (await import('@capacitor/share')).Share.share({ text }); else if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); setMsg('Copied.'); } } catch { /* closed the share sheet */ } };
+  const share = async () => setMsg(await shareText(`Shopping list\n${left.map((i) => `- ${i.t}`).join('\n')}`));
   return (
     <>
       <Head title="Shopping list" sub={all.length ? `${left.length} left, for the next 7 days.` : 'Fills itself from the recipes you plan.'} />

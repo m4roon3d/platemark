@@ -1,1 +1,1 @@
-{ "appId": "com.m4roon3d.platemark", "appName": "platemark", "webDir": "dist", "android": { "allowMixedContent": false } }
+{ "appId": "com.m4roon3d.platemark", "appName": "platemark", "webDir": "dist", "android": { "allowMixedContent": false }, "plugins": { "LocalNotifications": { "smallIcon": "ic_stat_platemark", "iconColor": "#5B2A86" } } }

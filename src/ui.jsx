@@ -4,6 +4,7 @@ import { CUTLERY } from './lib/brand';
 import { artFor, CUISINE_ART, FOODS } from './lib/foods';
 
 export const go = (r, replace) => { if (replace) location.replace(`#/${r}`); else location.hash = `/${r}`; };
+export const afterSetup = { to: '' }; // where a new person was headed, such as a shared recipe
 export const back = () => (history.length > 1 ? history.back() : go(''));
 const raw = (h) => ({ dangerouslySetInnerHTML: { __html: h } }); // only ever our own artwork
 export const Art = ({ html, className, label }) => <span className={className} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} {...raw(html)} />;

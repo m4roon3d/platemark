@@ -34,6 +34,7 @@ export const saveFailed = () => failed;
 export const reload = () => { state = load(); subs.forEach((f) => f()); };
 // Two tabs open: pick up what the other one saved.
 if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KEY) reload(); });
+export const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 export const useStore = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, get);
 
 export const updatePerson = (id, patch) => set((s) => ({ people: s.people.map((p) => (p.id === id ? { ...p, ...patch } : p)) }));

@@ -8,6 +8,8 @@ React + Vite web app, wrapped for Android with Capacitor (iOS later). Always wri
 - `src/lib/week.js`: feast days. The trim is capped at 10%, never below the floor, never for under-18s, pregnancy or low weight, and never a reaction to overeating.
 - `src/lib/adviser.js`: `brief()` is everything Gemini gets for meal ideas, and the app shows it to the person. Ideas are filtered by `src/lib/avoid.js`, which can only say "has it", never "free of it".
 - `src/lib/recipes.js`: our ingredient numbers win over the AI's.
+- `src/lib/share.js`: recipes and plans travel inside the link, after the #. Treat what arrives as untrusted. Never put goals, diary entries, names or feast days in a link. Old links must keep opening.
+- `src/lib/reminders.js` decides, `src/lib/phone.js` schedules. Inexact alarms only, 7 days ahead, and lock-screen text never mentions food eaten, weight or goals.
 - `src/lib/links.js` reads Repwise and medfolio. Read-only. Fixtures in `src/test/fixtures` come from Repwise's own code; regenerate them if its format changes.
 - `src/lib/brand.js` and `src/lib/art.js` are generated artwork.
 

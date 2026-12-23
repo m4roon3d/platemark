@@ -8,6 +8,8 @@ Eat everything. Know what's in it. A food diary for people who love every cuisin
 - **Plan:** plan meals for the week, share a feast out over the other days, and get a shopping list.
 - **Recipes:** photograph, paste or build a family recipe, and get the numbers per portion.
 - **What should I eat?** Three ideas that fit your day and tastes. The app shows exactly what is sent to Gemini.
+- **Share:** send a recipe or a week's plan as a link. Everything is inside the link, so there's no server and no account.
+- **Reminders:** gentle nudges for meals and water in the Android app, or as calendar events from the web app. Off until you turn them on.
 - **Connections:** reads weight and workouts from Repwise, and vitamin, iron, sugar and cholesterol results from medfolio. It never writes to either.
 
 Web app: https://m4roon3d.github.io/platemark/ · Android: Releases → "Android (latest)"
