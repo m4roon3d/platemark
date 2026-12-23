@@ -43,7 +43,13 @@ h2 + small, .mut, small { color: var(--mut); font-size: 14px; }
 .step { display: grid; grid-template-columns: 44px 62px 44px; align-items: center; background: var(--mist); border-radius: 22px; flex-shrink: 0; }
 .step button { height: 44px; font-size: 24px; font-weight: 600; }
 .step span { text-align: center; font-size: 13px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; }
-.step b { font-size: 17px; font-weight: 700; }
+.step b { display: block; font-size: 17px; font-weight: 700; }
+.weekbars { display: flex; gap: 4px; margin-top: 14px; } .weekbars button { flex: 1; min-width: 0; font-size: 13px; padding: 4px 0; border-radius: 8px; } .weekbars button[aria-pressed=true] { background: #FFDF80; font-weight: 700; } .weekbars .col { height: 104px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid var(--ink); } .weekbars i { width: 26px; border-radius: 4px 4px 0 0; }
+.day { border-bottom: 1px solid var(--line); padding-bottom: 8px; } .day:last-child { border: 0; }
+.ing { display: grid; grid-template-columns: minmax(0, 1fr) 84px 44px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); } .ing .in { margin: 0; min-height: 44px; padding: 0 8px; text-align: right; } .ing b { font-weight: 600; display: block; }
+.idea { border-radius: 14px; background: var(--mist); padding: 14px; display: grid; gap: 10px; }
+.facts { display: flex; justify-content: space-between; text-align: left; font-size: 14px; color: var(--mut); } .facts b { display: block; font-size: 22px; line-height: 1.1; color: var(--ink); }
+details summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; } pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: var(--mist); padding: 10px; border-radius: 8px; }
 label.f { display: block; font-size: 14px; color: var(--mut); }
 .f input, .f select, textarea, .in { display: block; width: 100%; min-height: 48px; margin-top: 3px; padding: 0 14px; border: 1.5px solid #8B7F96; border-radius: 10px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 600; }
 textarea { padding: 12px 14px; resize: vertical; }

@@ -25,11 +25,12 @@ export function You({ s, person }) {
   const on = ['repwise', 'medfolio'].filter((a) => linked(s, person, a));
   return (
     <>
-      <Head onBack={null} title={person.name} sub={t.hasCalorieGoal ? `${show(t.kcal, 'kcal')} kcal a day.` : 'Keeping track, no calorie goal.'} />
+      <Head title={person.name} sub={t.hasCalorieGoal ? `${show(t.kcal, 'kcal')} kcal a day.` : 'Keeping track, no calorie goal.'} />
       <main>
         <div className="list">
           <Row t="Details and goal" v="Change" onClick={() => go(`setup/${person.id}`)} />
           <Row t="Repwise and medfolio" v={on.length ? on.map((a) => APPS[a].name).join(' and ') : 'Not connected'} onClick={() => go('connections')} />
+          <Row t="My recipes" v={s.recipes.length || 'None yet'} onClick={() => go('recipes')} />
           <Row t="Gemini key" v={aiKey() ? 'Added' : 'Not added'} onClick={() => go('key')} />
         </div>
         <h2>People on this device</h2>
@@ -60,7 +61,7 @@ export function Key({ s }) {
         {rep && rep !== has && <button className="btn alt" disabled={busy} onClick={() => save(rep)}>Use the key from Repwise</button>}
         {msg && <Note tone={msg[0]}><span role="status">{msg[1]}</span></Note>}
         <Note tone="warm"><b>Free or paid?</b> On Google’s free tier, what you send can be used to improve their products. With billing turned on, it isn’t. Google sets the price, and you can cap your spending in Google Cloud.</Note>
-        <small>The key is kept on this device and sent only to Google. It isn’t in your backups. Anyone who can unlock this device could find it, so don’t save it on a shared computer. Your medfolio results are never sent to Gemini.</small>
+        <small>The key is kept on this device and sent only to Google. It isn’t in your backups. Anyone who can unlock this device could find it, so don’t save it on a shared computer. Your medfolio results are never sent to Gemini. If you switch on food hints under What should I eat, it gets a phrase such as “favour iron-rich food”, with no numbers.</small>
       </main>
     </>
   );

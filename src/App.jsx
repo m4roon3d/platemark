@@ -4,10 +4,11 @@ import { go, I, Icon } from './ui';
 import Setup from './screens/Setup';
 import { Nutrients, Passport, Today, Trends } from './screens/Main';
 import { Add, Barcode, Check, Menu, Product, Scan } from './screens/Log';
+import { Ideas, Plan, Recipe, Recipes, Shopping } from './screens/Plan';
 import { Connections, Key, You } from './screens/You';
 
-const TABS = [['', 'Today'], ['passport', 'Passport'], ['scan', 'Scan'], ['trends', 'Trends'], ['you', 'You']];
-const SCREENS = { '': Today, passport: Passport, trends: Trends, you: You, nutrients: Nutrients, add: Add, scan: Scan, barcode: Barcode, product: Product, check: Check, menu: Menu, connections: Connections, key: Key, setup: Setup };
+const TABS = [['', 'Today'], ['plan', 'Plan'], ['scan', 'Scan'], ['passport', 'Passport'], ['trends', 'Trends']];
+const SCREENS = { '': Today, passport: Passport, trends: Trends, you: You, nutrients: Nutrients, add: Add, scan: Scan, barcode: Barcode, product: Product, check: Check, menu: Menu, connections: Connections, key: Key, setup: Setup, plan: Plan, recipes: Recipes, recipe: Recipe, shopping: Shopping, ideas: Ideas };
 const read = () => { const [name, arg] = location.hash.replace(/^#\/?/, '').split('/'); return { name: SCREENS[name] ? name : '', arg }; };
 
 export default function App() {

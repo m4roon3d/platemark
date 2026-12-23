@@ -52,8 +52,9 @@ export function targets(p, { weightKg, trains = false } = {}) {
   const gkg = goal === 'muscle' ? 1.7 : trains ? 1.5 : goal === 'lose' ? 1.2 : 1;
   const protein = round(refKg * gkg, 5), fat = round((kcal * 0.29) / 9, 5);
   const carbs = round((kcal - protein * 4 - fat * 9) / 4, 5);
-  const f = p.sex === 'female';
+  const f = p.sex === 'female', floor = Math.max(bmr * 1.1, p.sex === 'male' ? 1500 : 1200);
   return {
+    floor, canTrim: p.goal !== 'track' && age >= 18 && bmi >= 20 && !p.pregnant,
     uses: round(uses, 10), hasCalorieGoal: p.goal !== 'track', notes, perWeek: goal === 'lose' ? Math.round(((uses - kcal) * 7) / 770) / 10 : 0,
     kcal, protein, carbs, fat, fibre: Math.max(25, round((kcal / 1000) * 14, 1)), sugars: round((kcal * 0.1) / 4, 1), satFat: round((kcal * 0.1) / 9, 1), sodium: 2000,
     // Adult daily amounts, rounded from ICMR-NIN 2020. Check before relying on them for medical reasons.
