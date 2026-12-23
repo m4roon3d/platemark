@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-23T10:08:24.110Z",
+  "profile": {
+    "unitSystem": "metric",
+    "age": 34,
+    "heightCm": 172,
+    "weightKg": 79,
+    "restingHr": 68,
+    "sleepHours": 7,
+    "stressLevel": "moderate",
+    "bodyFatPct": "",
+    "bloodPressure": "",
+    "weeksAway": 0,
+    "experience": "beginner",
+    "energyLevel": "moderate",
+    "goal": "general_fitness",
+    "equipmentTier": "commercial_gym",
+    "daysPerWeek": 3,
+    "sessionMinutes": 40,
+    "programWeeks": 4,
+    "jointFlags": {
+      "knee": false,
+      "shoulder": false,
+      "lower_back": false
+    },
+    "notes": "",
+    "name": "Test A",
+    "sex": "male",
+    "health": {
+      "parq": {},
+      "conditions": [],
+      "betaBlocker": false,
+      "glucoseLoweringMeds": false,
+      "pregnancy": "none",
+      "injuries": {}
+    },
+    "baselines": [],
+    "labs": null,
+    "preferences": {
+      "specificGoal": "",
+      "goalWhy": "",
+      "activity": "",
+      "sports": "",
+      "timeOfDay": "",
+      "likes": [],
+      "dislikes": []
+    },
+    "styles": [
+      "gym"
+    ],
+    "diet": {
+      "dietType": "omnivore",
+      "allergies": [],
+      "mealsPerDay": 3,
+      "avoid": "",
+      "cuisines": ""
+    }
+  },
+  "activePlan": null,
+  "feedbackHistory": [],
+  "workoutLogs": [
+    {
+      "id": "l0",
+      "ts": 1797993000000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "ts": 1797820200000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "ts": 1797647400000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "ts": 1797474600000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "ts": 1797301800000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "ts": 1797129000000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "ts": 1796956200000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l7",
+      "ts": 1796783400000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l8",
+      "ts": 1796610600000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    },
+    {
+      "id": "l9",
+      "ts": 1796437800000,
+      "exercise_id": "goblet_squat",
+      "weekNumber": 0,
+      "dayTitle": "Leg day",
+      "rpe": null,
+      "sets": [
+        {
+          "reps": 10,
+          "weightKg": 20
+        },
+        {
+          "reps": 9,
+          "weightKg": 20
+        }
+      ]
+    }
+  ],
+  "bodyScans": [
+    {
+      "id": "a",
+      "date": "2026-10-20",
+      "source": "manual",
+      "device": "",
+      "metrics": {
+        "weightKg": 80.1,
+        "pbf": 24
+      }
+    },
+    {
+      "id": "b",
+      "date": "2026-12-18",
+      "source": "manual",
+      "device": "",
+      "metrics": {
+        "weightKg": 78,
+        "pbf": 23
+      }
+    }
+  ],
+  "labReports": [],
+  "customExercises": [],
+  "foodLog": [],
+  "mealPlan": null,
+  "foodLibrary": {
+    "favourites": [],
+    "meals": []
+  },
+  "water": {}
+}

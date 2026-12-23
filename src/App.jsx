@@ -1,0 +1,26 @@
+import React, { useEffect, useState } from 'react';
+import { get, saveFailed, useStore } from './lib/store';
+import { go, I, Icon } from './ui';
+import Setup from './screens/Setup';
+import { Nutrients, Passport, Today, Trends } from './screens/Main';
+import { Add, Barcode, Check, Menu, Product, Scan } from './screens/Log';
+import { Connections, Key, You } from './screens/You';
+
+const TABS = [['', 'Today'], ['passport', 'Passport'], ['scan', 'Scan'], ['trends', 'Trends'], ['you', 'You']];
+const SCREENS = { '': Today, passport: Passport, trends: Trends, you: You, nutrients: Nutrients, add: Add, scan: Scan, barcode: Barcode, product: Product, check: Check, menu: Menu, connections: Connections, key: Key, setup: Setup };
+const read = () => { const [name, arg] = location.hash.replace(/^#\/?/, '').split('/'); return { name: SCREENS[name] ? name : '', arg }; };
+
+export default function App() {
+  const s = useStore();
+  const [r, setR] = useState(read);
+  useEffect(() => { const f = () => { setR(read()); window.scrollTo(0, 0); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  if (!s.people.length) return <div className="app"><Setup first /></div>;
+  const S = SCREENS[r.name], tab = TABS.some(([k]) => k === r.name && k !== 'scan');
+  return (
+    <div className="app" key={s.active}>
+      {saveFailed() && <div className="note bad" role="alert">This device’s storage is full or blocked, so changes aren’t being saved. Download a backup from You.</div>}
+      <S key={r.name + (r.arg || '')} arg={r.arg} person={get().people.find((p) => p.id === s.active)} s={s} />
+      {tab && <nav className="nav" aria-label="Main">{TABS.map(([k, t]) => (k === 'scan' ? <button key={k} className="go" aria-label="Scan food" onClick={() => go('scan')}><Icon d={I.scan} size={28} /></button> : <button key={k} aria-current={k === r.name ? 'page' : undefined} onClick={() => go(k)}>{t}</button>))}</nav>}
+    </div>
+  );
+}

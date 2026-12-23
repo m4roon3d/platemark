@@ -1,0 +1,108 @@
+import React, { useState } from 'react';
+import { CUISINE_ART } from '../lib/foods';
+import { avoidedIn, foodFocus, latestWeight, trainsRegularly } from '../lib/links';
+import { addDays, amount, dayKey, MEALS, MICROS, NUTRIENTS, num, show, targets, totals } from '../lib/nutrition';
+import { addWeight, linked, removeEntry, set, setWater } from '../lib/store';
+import { artOf, Badge, Bar, Dish, go, Head, I, Icon, Note } from '../ui';
+
+export function useDay(s, person, date = dayKey()) {
+  const rep = linked(s, person, 'repwise'), med = linked(s, person, 'medfolio');
+  const own = s.weights[person.id] || [];
+  const weights = [...(rep?.weights || []), ...own].sort((a, b) => a.date.localeCompare(b.date));
+  const kg = weights.at(-1)?.kg ?? person.weightKg ?? latestWeight(rep);
+  const log = s.log.filter((e) => e.pid === person.id), entries = log.filter((e) => e.date === date);
+  return { rep, med, weights, kg, log, entries, ...totals(entries), t: targets(person, { weightKg: kg, trains: trainsRegularly(rep, dayKey()) }), workout: rep?.workouts.find((w) => w.date === date), focus: foodFocus(med?.markers) };
+}
+const POS = [[52, 243, 38], [147, 287, 38], [243, 287, 38], [338, 243, 38]];
+const COL = ['#5B2A86', '#E39B00', '#C8371F', '#2E7D4F'];
+const nice = (d) => { const t = dayKey(); return d === t ? 'Today' : d === addDays(t, -1) ? 'Yesterday' : new Date(`${d}T12:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };
+
+export function Today({ s, person }) {
+  const [date, setDate] = useState(dayKey()), [open, setOpen] = useState(null);
+  const d = useDay(s, person, date), left = d.t.kcal - (d.sum.kcal || 0), glasses = s.water[person.id]?.[date] || 0;
+  const M = ['protein', 'carbs', 'fat', 'fibre'];
+  const headline = d.t.hasCalorieGoal ? [show(Math.abs(left), 'kcal'), left >= 0 ? `kcal left of ${show(d.t.kcal, 'kcal')}` : 'kcal over today'] : [show(d.sum.kcal || 0, 'kcal'), 'kcal so far'];
+  return (
+    <>
+      <div className="plate">
+        <svg className="steel" viewBox="0 0 390 424" role="img" aria-label={M.map((m) => `${m} ${show(d.sum[m] || 0)} of ${d.t[m]} grams`).join(', ')}>
+          <circle cx="195" cy="152" r="262" fill="#D99A00" /><circle cx="195" cy="146" r="262" fill="#C3CCD3" /><circle cx="195" cy="146" r="256" fill="#F4F7F9" /><circle cx="195" cy="146" r="246" fill="#CFD7DD" /><circle cx="195" cy="148" r="243" fill="#E4EAEE" />
+          {POS.map(([x, y, r], i) => { const v = Math.min(1, (d.sum[M[i]] || 0) / d.t[M[i]]); return (
+            <g key={x}><circle cx={x} cy={y + 3} r={r + 5} fill="#AEB9C1" /><circle cx={x} cy={y} r={r + 4} fill="#FBFCFD" /><circle cx={x} cy={y} r={r - 1} fill="#C6D0D7" /><circle cx={x} cy={y} r={(r - 1) * Math.sqrt(v)} fill={COL[i]} />
+              <g textAnchor="middle" fill="#2A1438"><text x={x} y={y + 61} fontSize="16" fontWeight="700">{['Protein', 'Carbs', 'Fat', 'Fibre'][i]}</text><text x={x} y={y + 79} fontSize="14">{show(d.sum[M[i]] || 0)} of {d.t[M[i]]} g</text></g></g>); })}
+        </svg>
+        {s.people.length > 1 && <div className="me l"><button aria-label={`Showing ${person.name}. Switch person`} style={{ padding: '0 16px' }} onClick={() => { const i = s.people.findIndex((p) => p.id === person.id); set(() => ({ active: s.people[(i + 1) % s.people.length].id })); }}>{person.name}</button></div>}
+        <div className="me r"><button aria-label="Vitamins and minerals" style={{ padding: '0 14px' }} onClick={() => go('nutrients')}>Vitamins</button></div>
+        <div className="big" style={{ pointerEvents: 'none', top: s.people.length ? undefined : 0, paddingTop: 34 }}><b>{headline[0]}</b>{headline[1]}</div>
+      </div>
+      <main>
+        <div className="between"><button className="link" onClick={() => setDate(addDays(date, -1))}>Earlier</button><h2>{nice(date)}</h2><button className="link" disabled={date >= dayKey()} onClick={() => setDate(addDays(date, 1))}>Later</button></div>
+        {d.workout && <Note tone="warm"><b>{d.workout.title}</b> in Repwise, {d.workout.sets} sets. Spread your protein across the rest of the day.</Note>}
+        <div className="list">
+          {Object.entries(MEALS).map(([m, label]) => d.entries.filter((e) => e.meal === m).map((e) => (
+            <div key={e.id}><button className="row" aria-expanded={open === e.id} onClick={() => setOpen(open === e.id ? null : e.id)}><Dish kind={artOf(e)} size={42} /><span className="grow"><b>{e.name}</b><small>{label}, {amount(e.qty, e.unit)}</small></span><span className="num">{show(e.per.kcal * e.qty, 'kcal')}</span></button>
+              {open === e.id && <div className="between"><small>{['protein', 'carbs', 'fat'].map((k) => `${k} ${show(e.per[k] == null ? null : e.per[k] * e.qty)} g`).join(', ')}</small><button className="link danger" onClick={() => removeEntry(e.id)}>Remove</button></div>}</div>)))}
+          {!d.entries.length && <p className="mut">Nothing on the plate yet. Scan it, say it or search for it.</p>}
+        </div>
+        <button className="btn alt" onClick={() => go(`add/${date}`)}>Add food</button>
+        <div className="between"><h2>Water</h2><small>{glasses} of 8 glasses</small></div>
+        <div className="glasses">{Array.from({ length: 8 }, (_, i) => <button key={i} aria-label={`Glass ${i + 1}`} aria-pressed={i < glasses} onClick={() => setWater(date, glasses === i + 1 ? i : i + 1)}><svg aria-hidden="true" width="32" height="52" viewBox="0 0 38 62"><path d="M3 3h32l-4 56H7z" fill="#fff" stroke="#2A1438" strokeWidth="2.5" strokeLinejoin="round" />{i < glasses && <path d="M5.500 18h27l-2.600 38.500H8.200z" fill="#2F7FA3" />}</svg></button>)}</div>
+      </main>
+    </>
+  );
+}
+
+export function Nutrients({ s, person }) {
+  const d = useDay(s, person), by = Object.fromEntries(NUTRIENTS.map((n) => [n.id, n]));
+  const first = d.focus.map((f) => f.nutrient).filter((n) => MICROS.includes(n));
+  const order = [...new Set([...first, ...MICROS])];
+  const line = (id) => { const n = by[id], v = d.sum[id], miss = d.count - d.known[id]; return (
+    <div key={id}><div className="between"><b style={{ fontWeight: 600 }}>{n.label}{n.max ? ', stay under' : ''}</b><span className="mut">{show(v, id)} of {show(d.t[id], id)} {n.unit}</span></div><Bar value={v} goal={d.t[id]} max={n.max} />{miss > 0 && d.count > 0 && <small>Not known for {miss} of {d.count} foods</small>}</div>); };
+  return (
+    <>
+      <Head title="Vitamins and minerals" sub="Today, from the foods you’ve added." />
+      <main>
+        {d.focus.map((f) => <Note key={f.id} tone="warm"><b>{f.title}</b> ({f.value}, {new Date(`${f.date}T12:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}). {f.text}{avoidedIn(f.text, person.avoid).length > 0 && ` Skip the ${avoidedIn(f.text, person.avoid).join(' and ')}, which you avoid.`}</Note>)}
+        {d.focus.length > 0 && <small>From your medfolio results. Food tips only, not medical advice.</small>}
+        {order.map(line)}
+        <h2>Go easy on</h2>{['sodium', 'sugars', 'satFat'].map(line)}
+        <small>Daily amounts follow Indian (ICMR-NIN) guidance for adults, rounded.</small>
+      </main>
+    </>
+  );
+}
+
+export function Passport({ s, person }) {
+  const by = new Map();
+  for (const e of s.log) if (e.pid === person.id && e.cuisine && e.cuisine !== 'Everyday') { if (!by.has(e.cuisine)) by.set(e.cuisine, new Set()); by.get(e.cuisine).add(e.name); }
+  const mine = [...by].sort((a, b) => b[1].size - a[1].size), rest = Object.keys(CUISINE_ART).filter((c) => !by.has(c));
+  const dishes = mine.reduce((n, [, x]) => n + x.size, 0);
+  return (
+    <>
+      <Head onBack={null} title={mine.length ? `${mine.length} ${mine.length === 1 ? 'cuisine' : 'cuisines'} so far` : 'Collect a badge for every cuisine'} sub={mine.length ? `${dishes} different ${dishes === 1 ? 'dish' : 'dishes'}.` : 'Your first dish from each one earns it.'} />
+      <main><div className="badges">{mine.map(([c, x]) => <div key={c}><Badge cuisine={c} earned /><b>{c}</b><small>{x.size} {x.size === 1 ? 'dish' : 'dishes'}</small></div>)}{rest.map((c) => <div key={c}><Badge cuisine={c} /><b>{c}</b><small>Not yet</small></div>)}</div></main>
+    </>
+  );
+}
+
+export function Trends({ s, person }) {
+  const today = dayKey(), d = useDay(s, person), [kg, setKg] = useState('');
+  const days = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6)).map((k) => ({ k, v: totals(d.log.filter((e) => e.date === k)).sum.kcal || 0 }));
+  const done = days.filter((x) => x.v && x.k !== today), avg = done.length ? done.reduce((a, x) => a + x.v, 0) / done.length : null, top = Math.max(1, ...days.map((x) => x.v));
+  const w = d.weights.slice(-12), lo = Math.min(...w.map((x) => x.kg)) - 0.5, hi = Math.max(...w.map((x) => x.kg)) + 0.5;
+  const X = (i) => 24 + (i * 296) / Math.max(1, w.length - 1), Y = (v) => 20 + ((hi - v) / (hi - lo)) * 90, v = num(kg);
+  const short = (k) => new Date(`${k}T12:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  return (
+    <>
+      <Head onBack={null} title="Trends" sub={avg ? `Average ${show(avg, 'kcal')} kcal a day${d.t.hasCalorieGoal ? `, goal ${show(d.t.kcal, 'kcal')}` : ''}.` : 'Your week shows up here as you add food.'} />
+      <main>
+        <h2>Calories, last 7 days</h2>
+        <div className="bars">{days.map((x) => <div key={x.k}><div className="col">{x.v > 0 && show(x.v, 'kcal')}<i style={{ height: (x.v / top) * 92, background: x.k === today ? '#C9A6E3' : undefined }} /></div>{x.k === today ? 'Today' : new Date(`${x.k}T12:00`).toLocaleDateString('en-IN', { weekday: 'short' })}</div>)}</div>
+        <h2>Weight, kg</h2>
+        {w.length > 1 ? <svg viewBox="0 0 344 142" role="img" aria-label={`Weight from ${w[0].kg} kg on ${short(w[0].date)} to ${w.at(-1).kg} kg on ${short(w.at(-1).date)}`}><path d={`M${w.map((x, i) => `${X(i)} ${Y(x.kg)}`).join('L')}`} fill="none" stroke="#5B2A86" strokeWidth="2.5" />{w.map((x, i) => <circle key={x.date + i} cx={X(i)} cy={Y(x.kg)} r="5" fill="#5B2A86" stroke="#fff" strokeWidth="2"><title>{`${short(x.date)}: ${x.kg} kg`}</title></circle>)}<g fontSize="14" fill="#2A1438" fontWeight="700"><text x={X(0)} y={Y(w[0].kg) - 11} textAnchor="middle">{w[0].kg}</text><text x={X(w.length - 1)} y={Y(w.at(-1).kg) - 11} textAnchor="middle">{w.at(-1).kg}</text></g><g fontSize="13" fill="#5D5068"><text x="4" y="138">{short(w[0].date)}</text><text x="340" y="138" textAnchor="end">{short(w.at(-1).date)}</text></g></svg> : <p className="mut" style={{ margin: 0 }}>{w.length ? `${w[0].kg} kg on ${short(w[0].date)}. ` : ''}Two weigh-ins make a line.</p>}
+        <form className="between" onSubmit={(e) => { e.preventDefault(); if (v >= 25 && v <= 350) { addWeight(today, v); setKg(''); } }}><label style={{ flex: 1 }}><span className="sr">Today’s weight in kg</span><input className="in" inputMode="decimal" placeholder="Today’s weight, kg" value={kg} onChange={(e) => setKg(e.target.value)} /></label><button className="pill" disabled={!(v >= 25 && v <= 350)}>Save</button></form>
+        {d.rep?.weights.length > 0 && <small>Includes body scans from Repwise.</small>}
+      </main>
+    </>
+  );
+}
