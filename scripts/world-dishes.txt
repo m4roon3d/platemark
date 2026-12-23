@@ -1,0 +1,156 @@
+# Dishes neither USDA nor the Indian databank covers. ONE portion, as served:
+# name|other names|cuisine|unit|grams as served|ingredient:grams (raw or dry), ...
+Bisi bele bath|bisibele bhath|Indian|bowl|300|rice:45,toor:25,carrot:20,beans:20,peas:15,potato:20,onion:15,tamarind:5,ghee:8,oil:4,cashew:4,coconut:4,curry powder:3,salt:1.6
+Ven pongal|khara pongal, pongal|Indian|bowl|250|rice:45,moong:20,ghee:12,cashew:5,ginger:2,pepper:0.5,cumin:0.5,salt:1.5
+Sweet pongal|sakkarai pongal, chakkara pongal|Indian|katori|150|rice:25,moong:10,jaggery:35,ghee:8,cashew:3,raisin:3
+Ragi mudde|ragi ball, finger millet ball|Indian|ball|200|ragi:65,salt:0.5
+Akki roti|rice flour roti|Indian|roti|110|rice flour:55,onion:20,carrot:10,coconut:5,oil:7,salt:1,chilli:2
+Neer dosa|neeru dose|Indian|dosa|50|rice:20,coconut:2,oil:1.5,salt:0.3
+Set dosa|sponge dosa|Indian|dosa|70|rice:26,urad:6,poha:4,oil:3,salt:0.6
+Rava idli|semolina idli|Indian|piece|60|semolina:25,curd:20,oil:2,cashew:1,carrot:3,salt:0.5
+Rasam|chaaru, saaru|Indian|katori|150|tomato:35,toor:5,tamarind:3,oil:1.5,garlic:1,cumin:0.5,pepper:0.4,salt:1
+Kosambari|moong dal salad, koshambari|Indian|katori|90|moong:18,cucumber:35,carrot:12,coconut:7,lemon:4,oil:1.5,salt:0.6
+Puran poli|obbattu, holige|Indian|piece|75|maida:20,chana dal:18,jaggery:20,ghee:4,oil:2
+Mysore pak||Indian|piece|40|besan:9,sugar:16,ghee:14
+Medu vada|uddina vade, urad vada|Indian|piece|45|urad:20,onion:4,frying oil:6,salt:0.4
+Vangi bath|brinjal rice|Indian|plate|280|rice:65,eggplant:60,onion:15,oil:12,peanut:5,curry powder:4,coconut:3,salt:1.8
+Chole|chhole, punjabi chole|Indian|katori|180|chickpea:45,onion:30,tomato:40,oil:8,ginger:3,garlic:3,curry powder:3,salt:1.4
+Vada pav||Indian|piece|150|bun:60,potato:60,besan:12,frying oil:9,garlic:3,coconut:2,peanut:3,salt:1.3
+Misal pav||Indian|plate|330|sprouts:70,bun:80,onion:30,tomato:30,oil:14,sev:20,coconut:5,curry powder:4,salt:2
+Khandvi||Indian|plate|100|besan:25,curd:50,oil:6,coconut:4,sesame:1.5,salt:0.8
+Undhiyu||Indian|bowl|220|potato:50,sweet potato:50,eggplant:50,beans:50,banana raw:30,coconut:10,peanut:8,oil:15,besan:8,salt:1.6
+Litti chokha||Indian|plate|280|atta:70,besan:30,eggplant:100,tomato:30,potato:40,mustard oil:6,ghee:10,onion:15,salt:2
+Rogan josh|mutton rogan josh|Indian|katori|200|lamb:140,curd:30,onion:30,oil:10,ginger:3,garlic:3,paprika:3,salt:1.6
+Mutton nihari|nihari|Pakistani|bowl|280|lamb:150,atta:8,onion:25,ghee:14,ginger:4,garlic:3,curry powder:4,salt:2.2
+Haleem|hyderabadi haleem|Indian|bowl|300|lamb:90,bulgur:25,chana dal:8,red lentil:8,moong:6,onion:25,ghee:14,ginger:4,salt:2.2
+Chicken vindaloo|vindaloo|Indian|katori|200|chicken thigh:130,onion:35,tomato:20,oil:10,garlic:5,curry powder:4,salt:1.7
+Chicken tikka masala|tikka masala|Indian|katori|230|chicken breast:120,tomato canned:70,cream:22,curd:20,onion:30,butter:8,oil:5,curry powder:4,salt:1.8
+Chicken tikka|murgh tikka|Indian|plate|150|chicken breast:180,curd:25,mustard oil:5,ginger:3,garlic:3,curry powder:3,salt:1.6
+Tandoori chicken||Indian|piece|120|chicken thigh:150,curd:20,oil:4,ginger:3,garlic:3,curry powder:3,salt:1.4
+Gongura pappu|pappu, andhra pappu|Indian|katori|150|toor:28,spinach:35,onion:10,oil:4,garlic:2,chilli:2,salt:1
+Jalebi|jilebi|Indian|piece|35|maida:9,sugar:16,frying oil:4
+Momos, vegetable|veg momo, veg momos|Tibetan|piece|28|maida:9,cabbage:10,carrot:4,onion:3,oil:0.8,salt:0.2
+Momos, chicken|chicken momo, momo|Tibetan|piece|28|maida:9,chicken thigh:11,onion:4,oil:0.5,soy sauce:0.7,salt:0.1
+Thukpa|noodle soup tibetan|Tibetan|bowl|500|egg noodles:60,chicken thigh:60,carrot:25,cabbage:30,spinach:15,oil:6,soy sauce:12,garlic:3,salt:1.5
+Kottu roti|kothu roti, kottu|Sri Lankan|plate|350|maida:80,egg:50,chicken thigh:60,cabbage:40,carrot:25,onion:30,oil:20,curry powder:4,salt:2.2
+Egg hopper|appa, egg appam|Sri Lankan|piece|95|rice flour:22,coconut milk:20,egg:45,oil:1.5,salt:0.4
+Laksa|curry laksa|Malaysian|bowl|600|rice noodles:70,coconut milk:120,shrimp:60,tofu:50,sprouts:40,oil:10,curry powder:6,fish sauce:12,egg:25,sugar:4,salt:1.5
+Nasi lemak||Malaysian|plate|380|rice:80,coconut milk:50,egg:50,peanut:15,anchovy:10,cucumber:30,oil:12,chilli:12,onion:20,sugar:6,salt:1.5
+Beef rendang|rendang|Indonesian|katori|180|beef:170,coconut milk:80,coconut:8,onion:25,oil:8,garlic:4,ginger:4,chilli:8,sugar:3,salt:1.8
+Nasi goreng|indonesian fried rice|Indonesian|plate|350|rice:85,egg:50,chicken thigh:40,shrimp:30,onion:25,oil:16,soy sauce:14,sugar:6,garlic:4,chilli:5,salt:0.8
+Chicken satay|satay, sate|Indonesian|skewer|40|chicken thigh:38,peanut butter:6,coconut milk:6,sugar:2,soy sauce:2,oil:1
+Hainanese chicken rice|chicken rice|Singaporean|plate|400|rice:90,chicken thigh skin:150,cucumber:40,oil:8,ginger:5,garlic:4,soy sauce:8,salt:1.6
+Khao soi||Thai|bowl|500|egg noodles:80,coconut milk:120,chicken thigh:90,oil:12,curry powder:6,fish sauce:12,onion:15,sugar:4
+Thai red curry|gaeng daeng|Thai|bowl|300|chicken breast:90,coconut milk:110,eggplant:40,beans:25,red pepper:20,oil:5,curry powder:5,fish sauce:12,sugar:5
+Massaman curry||Thai|bowl|320|beef:90,coconut milk:110,potato:70,onion:25,peanut:10,oil:5,curry powder:5,fish sauce:10,sugar:8,tamarind:4
+Tom kha gai|tom kha|Thai|bowl|300|chicken breast:60,coconut milk:100,mushroom:40,ginger:5,lime:10,fish sauce:12,sugar:3
+Som tam|papaya salad, green papaya salad|Thai|plate|220|papaya:130,tomato:30,beans:20,peanut:10,lime:12,fish sauce:12,sugar:10,chilli:3
+Mango sticky rice|khao niao mamuang|Thai|plate|250|rice:60,coconut milk:60,sugar:22,mango:120,salt:0.6
+Fresh spring roll|summer roll, goi cuon, rice paper roll|Vietnamese|roll|90|rice noodles:12,rice flour:8,shrimp:20,pork lean:10,lettuce:15,carrot:8,cilantro:2
+Bun cha||Vietnamese|bowl|450|rice noodles:80,pork ground:110,lettuce:40,carrot:25,fish sauce:18,sugar:12,garlic:4,oil:4,cilantro:5
+Shoyu ramen|soy ramen|Japanese|bowl|600|ramen noodles:100,pork belly:35,egg:25,spinach:15,scallion:8,soy sauce:25,oil:6,nori:1,salt:1.5
+Miso ramen||Japanese|bowl|620|ramen noodles:100,pork ground:40,miso:35,corn:30,sprouts:40,oil:10,egg:25,scallion:8,garlic:3
+Udon noodle soup|udon, kake udon|Japanese|bowl|550|maida:85,soy sauce:22,scallion:10,sugar:4,seaweed:5,salt:1.5
+Okonomiyaki|japanese pancake|Japanese|piece|300|maida:50,cabbage:120,egg:55,pork belly:40,oil:8,mayo:15,soy sauce:8,sugar:6
+Takoyaki|octopus balls|Japanese|piece|22|maida:4.5,egg:4,octopus:6,oil:1.5,mayo:1.2,soy sauce:0.8
+Chicken katsu curry|katsu curry|Japanese|plate|500|rice:85,chicken breast:110,breadcrumb:15,maida:15,egg:10,frying oil:16,onion:40,potato:45,carrot:30,butter:7,curry powder:5,salt:2.2
+Gyudon|beef bowl|Japanese|bowl|400|rice:85,beef fatty:90,onion:50,soy sauce:20,sugar:8,egg:0
+Onigiri|rice ball|Japanese|piece|110|rice:42,salmon:12,nori:1,salt:0.7
+Bulgogi|korean bbq beef|Korean|plate|180|beef lean:170,onion:30,soy sauce:18,sugar:10,sesame oil:6,garlic:5,apple:15
+Kimchi jjigae|kimchi stew|Korean|bowl|400|kimchi:130,pork belly:50,tofu:80,onion:25,chilli powder:3,sesame oil:3,salt:0.8
+Tteokbokki|spicy rice cakes|Korean|bowl|300|rice flour:100,fish cake:40,cabbage:30,chilli paste:25,sugar:12,scallion:10,sesame:2
+Japchae|glass noodles|Korean|plate|250|starch noodles:55,beef lean:40,spinach:30,carrot:25,mushroom:20,onion:25,sesame oil:9,soy sauce:15,sugar:7
+Korean fried chicken||Korean|piece|60|chicken thigh skin:45,cornstarch:8,frying oil:6,chilli paste:5,sugar:4,garlic:1
+Mapo tofu|mapo doufu|Chinese|bowl|260|tofu soft:180,pork ground:35,oil:14,chilli paste:12,soy sauce:8,scallion:6,garlic:4,cornstarch:4
+Char siu pork|char siu, bbq pork chinese|Chinese|plate|120|pork shoulder:155,sugar:10,honey:5,soy sauce:12,hoisin:8
+Char siu bao|bbq pork bun, pork bao|Chinese|bun|80|maida:33,pork shoulder:22,sugar:7,oil:2,soy sauce:3
+Dan dan noodles|dandan mian|Chinese|bowl|350|egg noodles:85,pork ground:50,chilli oil:12,tahini:10,soy sauce:15,spinach:25,garlic:3,sugar:3
+Peking duck pancake|peking duck|Chinese|piece|60|maida:14,duck:28,hoisin:6,cucumber:8,scallion:4
+Gobi manchurian|cauliflower manchurian|Indian-Chinese|katori|180|cauliflower:120,maida:12,cornstarch:12,frying oil:14,onion:20,soy sauce:9,ketchup:12,garlic:5,salt:0.8
+Hakka noodles|veg hakka noodles, veg noodles|Indian-Chinese|plate|300|egg noodles:85,cabbage:40,carrot:30,green pepper:25,onion:25,oil:16,soy sauce:12,salt:1.2
+Chicken shawarma|shawarma, shawarma wrap|Lebanese|wrap|280|pita:85,chicken thigh:130,tahini:12,oil:8,cucumber:20,tomato:25,lettuce:15,curd:15,lemon:6,garlic:3,salt:1.7
+Doner kebab|doner, kebab wrap|Turkish|wrap|340|pita:100,lamb ground:120,lettuce:30,tomato:35,onion:15,curd:30,salt:2
+Seekh kebab|sheesh kebab, kofta kebab|Turkish|skewer|75|lamb ground:90,onion:12,garlic:2,cumin:0.7,cilantro:2,salt:0.9
+Lahmacun|turkish pizza|Turkish|piece|150|maida:65,lamb ground:45,tomato:30,onion:15,red pepper:10,oil:3,salt:1.3
+Baba ganoush|baba ghanoush, moutabal|Lebanese|katori|90|eggplant:110,tahini:12,olive oil:6,lemon:6,garlic:2,salt:0.7
+Fattoush||Lebanese|bowl|200|lettuce:60,tomato:50,cucumber:45,pita:20,olive oil:13,lemon:8,red pepper:15,salt:0.9
+Manakish zaatar|zaatar bread, manakeesh|Lebanese|piece|140|maida:75,olive oil:16,sesame:5,thyme:3,salt:1.2
+Kibbeh|kibbe|Lebanese|piece|50|bulgur:11,lamb ground:20,onion:7,pine nut:2,frying oil:4,salt:0.5
+Koshari|kushari|Egyptian|bowl|400|rice:40,lentil:30,pasta:35,chickpea:12,tomato canned:90,onion:40,oil:16,garlic:4,salt:2
+Ful medames|foul, fava beans stew|Egyptian|bowl|250|fava:60,olive oil:12,lemon:10,garlic:3,tomato:25,cumin:1,salt:1.4
+Chicken tagine|tagine, tajine|Moroccan|bowl|330|chicken thigh:140,onion:50,chickpea:12,carrot:40,olive oil:11,olive:12,raisin:8,ginger:3,curry powder:3,salt:1.8
+Harira|moroccan soup|Moroccan|bowl|350|lentil:20,chickpea:18,tomato canned:90,onion:25,celery:15,maida:6,lamb:25,olive oil:6,cilantro:4,salt:1.7
+Kabsa|machboos, arabic rice chicken|Saudi|plate|450|rice:95,chicken thigh:130,tomato:40,onion:35,oil:13,raisin:8,almond:5,curry powder:3,salt:2.2
+Mansaf||Jordanian|plate|450|rice:90,lamb:140,curd:110,ghee:10,pita:15,almond:6,salt:2.2
+Jollof rice|jollof|Nigerian|plate|320|rice:80,tomato canned:80,red pepper:40,onion:35,oil:15,tomato paste:12,chilli:4,salt:2
+Egusi soup|egusi|Nigerian|bowl|300|pumpkin seed:35,spinach:60,beef:60,palm oil:16,onion:25,chilli:5,salt:1.7
+Bobotie||South African|slice|220|beef ground:110,egg:25,milk:35,bread:15,onion:30,raisin:10,oil:5,curry powder:4,sugar:4,salt:1.6
+Moussaka||Greek|slice|300|eggplant:130,lamb ground:70,tomato canned:50,milk:60,maida:7,butter:7,olive oil:13,parmesan:8,onion:20,salt:1.7
+Spanakopita|spinach pie|Greek|slice|150|maida:35,spinach:90,feta:35,egg:12,olive oil:14,onion:12,salt:0.4
+Tzatziki||Greek|katori|80|curd:60,cucumber:25,olive oil:3,garlic:1.5,salt:0.4
+Mushroom risotto|risotto|Italian|plate|330|rice:80,mushroom:60,butter:14,parmesan:16,onion:20,olive oil:5,wine:25,salt:1.8
+Spaghetti carbonara|carbonara|Italian|plate|300|pasta:100,egg:45,parmesan:22,pork belly:35,pepper:0.8,salt:1.4
+Penne arrabbiata|arrabbiata|Italian|plate|320|pasta:100,tomato canned:140,olive oil:12,garlic:5,chilli:3,parmesan:6,salt:1.6
+Pasta pesto|pesto pasta, spaghetti pesto|Italian|plate|270|pasta:100,olive oil:18,parmesan:12,pine nut:7,basil:10,garlic:2,salt:1.4
+Aglio e olio|spaghetti aglio olio|Italian|plate|260|pasta:100,olive oil:20,garlic:8,parsley:4,chilli:1,salt:1.4
+Caprese salad|caprese|Italian|plate|200|tomato:110,mozzarella:80,olive oil:9,basil:3,salt:0.6
+Bruschetta||Italian|piece|60|french bread:28,tomato:30,olive oil:5,garlic:1,basil:1,salt:0.3
+Panna cotta||Italian|serving|120|cream:70,milk:35,sugar:15
+Ratatouille||French|bowl|250|eggplant:75,zucchini:75,tomato:80,red pepper:40,onion:35,olive oil:12,garlic:3,salt:1.2
+Coq au vin||French|bowl|330|chicken thigh:160,wine:80,pork belly:15,mushroom:40,onion:35,carrot:25,butter:7,maida:4,salt:1.7
+Boeuf bourguignon|beef bourguignon|French|bowl|330|beef:160,wine:80,pork belly:15,mushroom:40,onion:35,carrot:30,maida:5,oil:6,salt:1.8
+Croque monsieur||French|sandwich|200|french bread:70,ham:50,gruyere:45,butter:12,milk:35,maida:4
+Wiener schnitzel|schnitzel|German|piece|160|pork lean:130,breadcrumb:18,maida:8,egg:12,frying oil:15,salt:1.2
+Currywurst||German|serving|220|sausage:150,ketchup:55,curry powder:2,oil:4
+Fish and chips||British|plate|400|cod:170,maida:35,potato:260,frying oil:42,salt:2
+Chicken korma|korma|Indian|katori|220|chicken thigh:120,curd:35,cream:15,cashew:12,onion:35,ghee:11,ginger:3,garlic:3,curry powder:3,salt:1.6
+Shepherds pie|cottage pie|British|serving|330|lamb ground:90,potato:170,carrot:25,peas:20,onion:25,butter:9,milk:20,salt:1.8
+Full English breakfast|english breakfast, fry up|British|plate|480|sausage:80,bacon:45,egg:100,baked beans:110,mushroom:40,tomato:60,white bread:40,oil:10,butter:7
+Jerk chicken||Jamaican|plate|180|chicken thigh skin:230,oil:5,sugar:5,soy sauce:8,lime:8,chilli:5,scallion:10,salt:1.2
+Rice and peas||Jamaican|plate|250|rice:65,kidney beans:20,coconut milk:45,scallion:5,salt:1.3
+Feijoada||Brazilian|bowl|350|black beans:55,pork shoulder:60,sausage:40,bacon:10,onion:25,oil:5,garlic:4,salt:1.6
+Pao de queijo|brazilian cheese bread|Brazilian|piece|30|tapioca:12,milk:5,egg:4,parmesan:5,oil:3
+Lomo saltado||Peruvian|plate|450|beef lean:120,potato:110,rice:55,onion:50,tomato:50,frying oil:16,soy sauce:14,salt:1.2
+Arepa with cheese|arepa|Venezuelan|piece|160|cornmeal:55,mozzarella:40,butter:6,salt:0.8
+Poutine||Canadian|serving|350|potato:260,mozzarella:60,frying oil:22,butter:7,maida:7,salt:2
+Chilaquiles||Mexican|plate|300|corn tortilla:75,tomato canned:110,frying oil:14,egg:50,feta:20,onion:20,cream:12,salt:1.2
+Elote|mexican street corn|Mexican|ear|170|corn:130,mayo:14,feta:12,lime:5,chilli powder:0.6,salt:0.4
+Pozole||Mexican|bowl|450|hominy:150,pork shoulder:90,cabbage:25,onion:20,chilli:5,oil:4,salt:2
+Khachapuri|georgian cheese bread|Georgian|piece|250|maida:95,mozzarella:70,feta:45,egg:40,butter:9,salt:0.8
+Pelmeni|russian dumplings|Russian|bowl|250|maida:75,beef ground:55,pork ground:40,onion:15,egg:8,sour cream:20,salt:1.7
+Plov|uzbek pilaf, pilau|Uzbek|plate|350|rice:80,lamb:80,carrot:60,onion:30,oil:17,garlic:3,salt:2
+Dal bhat|nepali thali|Nepalese|plate|550|rice:95,red lentil:40,spinach:60,potato:60,oil:12,tomato:25,onion:20,curry powder:3,salt:2.6
+Kue teow|char kway teow, char kuey teow|Malaysian|plate|320|rice noodles:85,shrimp:45,egg:40,sausage:20,sprouts:40,oil:20,soy sauce:16,chilli:4
+Tortilla de patatas|spanish omelette, spanish tortilla|Spanish|slice|120|potato:75,egg:55,onion:15,olive oil:10,salt:0.8
+Shakshuka|eggs in tomato sauce|Tunisian|serving|300|egg:110,tomato canned:150,red pepper:40,onion:35,olive oil:13,garlic:3,salt:1.2
+Lassi, sweet|sweet lassi, meethi lassi|Indian|glass|250|curd:160,sugar:18
+Masala chai|chai, tea with milk|Indian|cup|150|milk:75,sugar:6
+Filter coffee with milk|filter coffee, kaapi|Indian|cup|150|milk:80,sugar:6
+Muesli with yoghurt|muesli with curd|Swiss|bowl|280|oats:40,curd:130,apple:50,raisin:12,almond:8,honey:8
+Doro wat|doro wot|Ethiopian|katori|200|chicken thigh:90,onion:90,egg:25,ghee:13,chilli powder:5,garlic:4,ginger:3,salt:1.5
+Injera with lentils|misir wot with injera|Ethiopian|platter|420|teff:85,red lentil:50,onion:45,oil:13,chilli powder:5,garlic:4,salt:2.2
+Cacio e pepe||Italian|plate|300|pasta:110,parmesan:42,butter:8,pepper:1.2,salt:1
+Chicken souvlaki|souvlaki|Greek|wrap|230|pita:75,chicken breast:100,curd:25,olive oil:9,tomato:25,onion:10,lettuce:8,salt:1.4
+Greek salad|horiatiki|Greek|bowl|280|tomato:100,cucumber:80,feta:45,olive:20,onion:20,olive oil:13
+Tacos al pastor|al pastor taco|Mexican|taco|95|corn tortilla:28,pork shoulder:55,pineapple:12,onion:6,oil:2,chilli:3,salt:0.5
+Palak paneer|spinach paneer|Indian|katori|150|spinach:110,paneer:45,onion:18,tomato:15,oil:7,garlic:3,curry powder:2,salt:1
+Bhindi sabzi|bhindi fry, okra fry|Indian|katori|100|okra:110,onion:18,oil:7,curry powder:1.5,salt:0.7
+Dal tadka|dal fry, tadka dal|Indian|katori|150|toor:28,onion:10,tomato:12,ghee:4,garlic:1.5,cumin:0.5,salt:0.8
+Rajma|rajma masala, kidney bean curry|Indian|katori|150|kidney beans:38,onion:20,tomato:25,oil:5,ginger:2,garlic:2,curry powder:2,salt:1
+Chana masala|chickpea curry|Indian|katori|150|chickpea:40,onion:22,tomato:30,oil:6,ginger:2,garlic:2,curry powder:2,salt:1.05
+Butter chicken|murgh makhani|Indian|katori|200|chicken thigh:120,tomato canned:60,butter:12,cream:22,cashew:5,ginger:3,garlic:3,sugar:2,curry powder:2,salt:1.6
+Chicken biryani|chicken dum biryani, biriyani|Indian|plate|350|rice:85,chicken thigh:105,onion:45,curd:25,ghee:8,oil:9,ginger:4,garlic:4,curry powder:3,salt:2
+Mutton biryani|mutton dum biryani, biriyani|Indian|plate|350|rice:85,lamb:110,onion:45,curd:25,ghee:9,oil:9,ginger:4,garlic:4,curry powder:3,salt:2
+Salmon nigiri|salmon sushi, nigiri|Japanese|piece|35|rice:8,salmon:14,sugar:0.5,salt:0.15
+Vegetable gyoza|gyoza, veg dumplings|Japanese|piece|25|maida:6.5,cabbage:10,scallion:2,oil:1.6,soy sauce:1,mushroom:3
+Spaghetti bolognese|bolognese, spaghetti bolognaise|Italian|plate|380|pasta:95,beef ground:75,tomato canned:100,onion:25,carrot:15,celery:10,olive oil:6,parmesan:5,salt:1.8
+Thai green curry|green curry, gaeng keow wan|Thai|bowl|300|chicken thigh:90,coconut milk:110,eggplant:40,beans:25,oil:4,curry powder:5,fish sauce:12,sugar:5
+Tom yum soup|tom yum goong, tom yam|Thai|bowl|300|shrimp:70,mushroom:45,tomato:30,lime:12,fish sauce:12,chilli:4,oil:3,sugar:2
+Bibimbap|bi bim bap|Korean|bowl|450|rice:80,beef lean:55,egg:50,spinach:45,carrot:30,sprouts:40,mushroom:25,sesame oil:9,chilli paste:18,soy sauce:8,sugar:5
+Pork dumplings|jiaozi, potstickers, pork gyoza|Chinese|piece|28|maida:7.5,pork ground:10,cabbage:7,scallion:1.5,oil:0.8,soy sauce:1.2
+Egg fried rice|fried rice|Chinese|bowl|280|rice:75,egg:55,peas:15,carrot:12,scallion:8,oil:11,soy sauce:10,salt:0.8
+Banh mi|vietnamese sandwich|Vietnamese|sandwich|240|french bread:95,pork shoulder:70,carrot:20,cucumber:20,mayo:12,soy sauce:7,sugar:3,cilantro:3
+Miso soup|misoshiru|Japanese|bowl|200|miso:14,tofu soft:30,seaweed:4,scallion:3
+Cheeseburger|cheese burger|American|burger|210|bun:55,beef ground:110,mozzarella:22,ketchup:10,mayo:8,lettuce:10,onion:8,tomato:12,salt:0.8
+Tonkotsu ramen|pork bone ramen|Japanese|bowl|650|ramen noodles:105,pork belly:50,egg:25,scallion:8,soy sauce:22,oil:6,seaweed:5,garlic:3,salt:1.5
+Bean burrito|bean and cheese burrito|Mexican|burrito|280|flour tortilla:75,kidney beans:45,rice:20,mozzarella:30,tomato:30,onion:15,oil:7,lettuce:10,salt:1.5

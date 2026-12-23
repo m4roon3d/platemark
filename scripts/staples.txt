@@ -1,0 +1,106 @@
+# Everyday foods that should come first in search: exact source name|friendly name|other names|usual portion (optional)
+Milk, whole|Milk, whole|full cream milk, doodh, whole milk|glass:250
+Milk, low fat (1%)|Milk, low fat|toned milk, skimmed milk|glass:250
+Coffee, brewed|Black coffee|americano, filter coffee without milk|cup:240
+Coffee, Latte|Latte|caffe latte, coffee with milk|cup:300
+Coffee, Cappuccino|Cappuccino|coffee with milk|cup:240
+Tea, hot, leaf, black|Black tea|tea without milk, plain tea|cup:240
+Tea, hot, leaf, green|Green tea||cup:240
+Apple, raw|Apple|seb|medium:180
+Mango, raw|Mango|aam, mamidi|small mango:200
+Orange, raw|Orange|santra|
+Grapes, raw|Grapes|angoor|
+Watermelon, raw|Watermelon|tarbooz|slice:280
+Papaya, raw|Papaya|papita|katori:140
+Guava, raw|Guava|amrood, peru|guava:100
+Pomegranate, raw|Pomegranate|anar|
+Pineapple, raw|Pineapple|ananas|
+Strawberries, raw|Strawberries||
+Pear, raw|Pear||
+Kiwi fruit, raw|Kiwi||
+Lychee|Lychee|litchi|
+Avocado, raw|Avocado||half:75
+Date|Dates|khajoor|piece:8
+Almonds, unroasted|Almonds|badam|handful of 10:12
+Cashews, unroasted|Cashews|kaju|handful of 10:16
+Walnuts, excluding honey roasted|Walnuts|akhrot|
+Nuts, pistachio nuts, raw|Pistachios|pista|handful:28
+Peanuts, roasted, salted|Peanuts, roasted|groundnuts, moongphali|
+Bread, white|White bread|bread slice, toast|slice:28
+Bread, whole wheat|Whole wheat bread|brown bread, bread slice, toast|slice:36
+Rice, brown, cooked, no added fat|Brown rice, cooked||katori:150
+Pasta, cooked|Pasta, cooked|spaghetti, penne, plain pasta|
+Oatmeal|Oatmeal|oats porridge, cooked oats|
+Cereal, corn flakes, plain|Corn flakes|cornflakes, cereal|
+Quinoa, no added fat|Quinoa, cooked||
+Chicken breast, grilled without sauce, skin not eaten|Chicken breast, grilled|grilled chicken, chicken breast cooked|breast:120
+Chicken thigh, stewed, skin not eaten|Chicken thigh, cooked|boiled chicken|
+Chicken drumstick, fried, coated, skin / coating eaten, from raw|Fried chicken drumstick|fried chicken, chicken leg|
+Chicken wing, fried, coated, from raw|Chicken wings, fried|fried chicken wings|
+Lamb, chop|Lamb chop|mutton chop|
+Goat|Goat meat, cooked|mutton cooked|
+Beef, steak|Steak|beef steak|
+Bacon or side pork, fresh, cooked|Bacon, cooked|pork bacon, bacon strips|strip:8
+Sausage|Sausage||
+Ham|Ham||
+Fish, salmon, grilled|Salmon, grilled|grilled salmon, cooked salmon|fillet:140
+Fish, cod, fried|Fish fry|fried fish|piece:100
+Shrimp, steamed or boiled|Prawns, cooked|shrimp, boiled prawns|
+Egg omelet or scrambled egg, made with oil|Omelette|egg omelette, scrambled egg, masala omelette|two-egg omelette:110
+Egg, whole, fried with oil|Fried egg|sunny side up, bullseye, half fry|egg:46
+Butter|Butter|makhan|tsp:5
+Ghee, clarified butter|Ghee|clarified butter, neyyi|tsp:5
+Cheese, Cheddar|Cheddar cheese|cheese slice|
+Cheese, Mozzarella|Mozzarella||
+Yogurt, Greek, plain, whole milk|Greek yoghurt|greek yogurt, hung curd|katori:120
+Buttermilk, fat free (skim)|Buttermilk|chaas, majjige, neer mor|glass:250
+Honey|Honey||tsp:7
+Sugar, white, granulated or lump|Sugar|chini|tsp:4
+Jam|Jam||tbsp:20
+Peanut butter|Peanut butter||tbsp:16
+Ketchup|Ketchup|tomato ketchup|tbsp:17
+Mayonnaise, regular|Mayonnaise|mayo|tbsp:14
+Potato, french fries|French fries|fries, chips|serving:117
+Potato chips|Potato chips|crisps, lays|
+Popcorn|Popcorn||
+Potato, boiled, from fresh, peel not eaten, no added fat|Boiled potato|aloo|
+Sweet potato, boiled, no added fat|Sweet potato, boiled|shakarkandi|
+Corn, fresh, cooked, no added fat|Sweetcorn, cooked|corn, makki, corn on the cob|
+Lentils, from dried, no added fat|Lentils, boiled|plain dal, cooked lentils|katori:150
+Chickpeas, from dried, no added fat|Chickpeas, boiled|boiled chana|katori:130
+Kidney beans, from dried, no added fat|Kidney beans, boiled|boiled rajma|katori:130
+Tofu, raw, firm, prepared with calcium sulfate|Tofu, firm|bean curd|
+Broccoli, raw|Broccoli||
+Carrots, raw|Carrot|gajar|
+Cucumber, raw|Cucumber|kheera|half:100
+Tomatoes, raw|Tomato|tamatar|tomato:90
+Spinach, fresh, cooked, no added fat|Spinach, cooked|palak, greens|
+Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing|Garden salad|green salad, side salad|bowl:140
+Caesar salad, with romaine, no dressing|Caesar salad, no dressing||bowl:150
+Dark chocolate candy|Dark chocolate||square:10
+Ice cream|Ice cream|vanilla ice cream|scoop:65
+Croissant|Croissant||
+Doughnut|Doughnut|donut|
+Pancakes|Pancakes||pancake:50
+Soft drink, cola|Cola|coke, coca cola, pepsi, soft drink|
+Soft drink, cola, diet|Diet cola|diet coke, coke zero|
+Orange juice, 100%|Orange juice||glass:250
+Coconut water, unsweetened|Coconut water|tender coconut, nariyal pani, elaneer|glass:240
+Beer|Beer||
+Wine, table, red|Red wine||glass:150
+Wine, table, white|White wine||glass:150
+Whiskey|Whisky|whiskey, scotch, bourbon|peg:57
+Vodka|Vodka||peg:57
+Rum|Rum||peg:57
+Hot dog|Hot dog||
+Taco|Taco, beef|beef tacos|
+Macaroni or noodles with cheese|Macaroni and cheese|mac and cheese|
+Gulab Jamun with khoya|Gulab jamun|gulab jamoon|piece:50
+Coconut, fresh|Coconut, fresh|nariyal, thengai|
+Jackfruit, raw|Jackfruit, ripe|kathal, halasina hannu|katori:100
+Nutritional powder mix, whey based|Whey protein powder|protein shake, protein powder|scoop:30
+Gourd, white-flowered (calabash), raw|Bottle gourd, raw|lauki, sorakaya, dudhi, bottle gourd|
+Spices, pepper, black|Black pepper|kali mirch|
+Spices, mustard seed, ground|Mustard seeds|rai, sarson|
+Beets, raw|Beetroot, raw|chukandar|
+Candies, milk chocolate|Milk chocolate|chocolate bar, dairy milk|square:10

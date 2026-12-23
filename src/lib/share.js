@@ -23,9 +23,9 @@ async function unpack(code) {
 export const codeIn = (text) => String(text).match(/(?:platemark\/(?:\?[^#\s]*)?#\/|platemark:\/\/)get\/([\w-]{8,})/)?.[1] || null;
 const link = (code) => `${SITE}#/get/${code}`;
 
-const slim = (r) => ({ n: r.name, c: r.cuisine, s: r.serves, o: r.oilTbsp, w: r.cookedG, p: r.portionG, m: r.steps, i: r.ingredients.map((i) => ({ n: i.name, l: i.line, g: i.grams, ...(findIngredient(i.name) ? {} : { v: i.per100 }) })) });
+const slim = (r) => ({ n: r.name, c: r.cuisine, s: r.serves, o: r.oilTbsp, w: r.cookedG, p: r.portionG, m: r.steps, i: r.ingredients.map((i) => ({ n: i.name, l: i.line, g: i.grams, ...(findIngredient(i.name)?.old ? {} : { v: i.per100 }) })) });
 const sane = (per) => Object.fromEntries(Object.entries(cleanPer(per)).filter(([, v]) => v >= 0 && v < 100000));
-const full = (r) => { const x = cleanRecipe({ name: r?.n, cuisine: r?.c, serves: r?.s, oilTbsp: r?.o, cookedG: r?.w, portionG: r?.p, steps: r?.m, ingredients: (Array.isArray(r?.i) ? r.i : []).filter((i) => i?.n).map((i) => ({ name: i.n, line: i.l, grams: i.g, per100: findIngredient(i.n)?.per100 || sane(i.v) })) }); return x?.ingredients.length ? x : null; };
+const full = (r) => { const x = cleanRecipe({ name: r?.n, cuisine: r?.c, serves: r?.s, oilTbsp: r?.o, cookedG: r?.w, portionG: r?.p, steps: r?.m, ingredients: (Array.isArray(r?.i) ? r.i : []).filter((i) => i?.n).map((i) => ({ name: i.n, line: i.l, grams: i.g, per100: i.v ? sane(i.v) : findIngredient(i.n)?.per100 || {} })) }); return x?.ingredients.length ? x : null; };
 
 export const shareRecipe = async (r) => link(await pack({ t: 'recipe', r: slim(r) }));
 /** `days` are the dates to send. Goals, feast days, names and what anyone ate are never included. */

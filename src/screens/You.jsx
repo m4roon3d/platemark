@@ -35,6 +35,7 @@ export function You({ s, person }) {
           <Row t="Reminders" v={anyOn(person) ? 'On' : 'Off'} onClick={() => go('reminders')} />
           <Row t="Gemini key" v={aiKey() ? 'Added' : 'Not added'} onClick={() => go('key')} />
         </div>
+        <button className="row" onClick={() => go('sources')}><b className="grow">About the food database</b><span className="mut">Sources</span></button>
         <h2>People on this device</h2>
         <div className="chips">{s.people.map((p) => <button key={p.id} aria-pressed={p.id === person.id} onClick={() => set(() => ({ active: p.id }))}>{p.name}</button>)}{s.people.length < 8 && <button onClick={() => go('setup/new')}>Add someone</button>}</div>
         <h2>Your data</h2>
@@ -91,6 +92,23 @@ export function Connections({ s, person }) {
           </section>); })}
         <button className="btn" onClick={() => file.current.click()}>Pick a backup file</button><input ref={file} hidden type="file" accept=".json,application/json" onChange={pick} aria-label="Repwise or medfolio backup" />
         {msg.file && <Note tone="bad"><span role="alert">{msg.file[0]}</span></Note>}
+      </main>
+    </>
+  );
+}
+
+const Out = ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
+export function Sources() {
+  return (
+    <>
+      <Head title="Where the numbers come from" sub="About 10,000 foods, stored on your device." />
+      <main>
+        <p style={{ margin: 0 }}><b>USDA FoodData Central.</b> Basic foods from Standard Reference 28, and prepared dishes from the FNDDS 2019–2020 food survey. U.S. Department of Agriculture, Agricultural Research Service. <Out href="https://fdc.nal.usda.gov">fdc.nal.usda.gov</Out>. Public domain.</p>
+        <p style={{ margin: 0 }}><b>Indian Nutrient Databank.</b> About 780 Indian recipes. Vijayakumar A, Dubasi HB, Awasthi A, Jaacks LM. Development of an Indian Food Composition Database. Curr Dev Nutr 2024;8(7):103790. <Out href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11277795">Read the paper</Out>. Used under <Out href="https://creativecommons.org/licenses/by/4.0/">CC BY</Out>, with changes: it counts the whole pan of frying oil as eaten, so we replaced that with the amount food soaks up. We also allowed for water lost in cooking, and left out entries that didn’t add up.</p>
+        <p style={{ margin: 0 }}><b>Our recipes.</b> About 150 dishes the others don’t cover, such as bisi bele bath and laksa. We wrote a typical recipe for each and added up USDA values. They haven’t been tested in a lab.</p>
+        <p style={{ margin: 0 }}><b>Packaged foods.</b> <Out href="https://world.openfoodfacts.org">Open Food Facts</Out>, looked up online. Anyone can edit it. Open Database License.</p>
+        <p style={{ margin: 0 }}><b>Gemini.</b> Only for a dish that none of these have. Those are marked as an AI estimate.</p>
+        <Note><b>How exact is it?</b> No database knows how much oil went into your dinner, so treat a dish as a good estimate. Your own recipes, weighed, are the most accurate. Blank values are unknown, not zero.</Note>
       </main>
     </>
   );

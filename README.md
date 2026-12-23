@@ -18,7 +18,13 @@ Web app: https://m4roon3d.github.io/platemark/ · Android: Releases → "Android
 Everything is stored on your device. There is no server, account or analytics. Two services are contacted, only when you use them: Google Gemini (photos and descriptions, with your own key) and Open Food Facts (barcodes and packaged foods). medfolio results are never sent anywhere. If you switch on food hints, Gemini gets a phrase such as "favour iron-rich food", with no results in it. Backups leave out the key and the connected apps' data.
 
 ## Numbers
-Built-in dishes are typical portions and are estimates. Daily amounts are rounded from ICMR-NIN guidance for adults. Not medical advice.
+About 10,000 foods are built in and work offline:
+
+- **USDA FoodData Central** (Standard Reference 28 and FNDDS 2019-2020), public domain.
+- **Indian Nutrient Databank**: Vijayakumar A, Dubasi HB, Awasthi A, Jaacks LM. Curr Dev Nutr 2024;8(7):103790, CC BY. Changed here: frying oil and cooking losses are corrected, and implausible entries are left out.
+- **Our own standard recipes** for about 150 dishes, added up from USDA values (`scripts/world-dishes.txt`).
+
+Rebuild with `scripts/build-foods.py`. Dishes are estimates, because oil and portions vary. Daily amounts are rounded from ICMR-NIN guidance for adults. Not medical advice.
 
 ## Develop
 `npm install`, `npm run dev`, `npm test`, `npm run build`. Android: `npm run android`, then build in Android Studio or let GitHub Actions do it.

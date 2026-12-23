@@ -1,10 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { brief, ideasFromAi } from '../lib/adviser';
 import { contains } from '../lib/avoid';
 import { CUISINE_ART } from '../lib/foods';
 import { addDays, dayKey, MEALS, num, show, totals } from '../lib/nutrition';
 import { askGemini, recipeFromAi, shrink } from '../lib/online';
-import { INGREDIENTS, recipeDish, recipeTotals, searchIngredients, shoppingList } from '../lib/recipes';
+import { recipeDish, recipeTotals, searchIngredients, shoppingList } from '../lib/recipes';
+import { asIngredient, foodsReady, loadFoods, searchFoods } from '../lib/fooddb';
 import { addPlan, aiKey, countAi, dropPlan, dropRecipe, saveRecipe, setDraft, setFeast, setShop, updatePerson } from '../lib/store';
 import { dayGoal, SIZES, weekOf } from '../lib/week';
 import { artOf, Dish, go, Head, Note, Seg, Stepper } from '../ui';
@@ -87,9 +88,11 @@ function Import({ onDone }) {
 }
 
 function Edit({ r, setR, onSave }) {
+  const [ready, setReady] = useState(foodsReady()); useEffect(() => { if (!ready) loadFoods().then(() => setReady(true), () => {}); }, []);
   const [q, setQ] = useState(''), up = (x) => setR({ ...r, ...x }), all = recipeTotals(r), d = recipeDish(r);
   const ing = (i, x) => up({ ingredients: r.ingredients.map((y, j) => (j === i ? { ...y, ...x } : y)) }), missing = r.ingredients.filter((i) => !i.grams).length;
   const nf = (k, label) => <label className="f">{label}<input inputMode="decimal" value={r[k] || ''} onChange={(e) => up({ [k]: num(e.target.value) || 0 })} /></label>;
+  const own = q ? searchIngredients(q) : [], hits = [...own, ...(q.trim().length > 1 ? searchFoods(q, { raw: true, max: 8 }).map(asIngredient) : [])].slice(0, 10);
   const ok = r.name.trim() && r.ingredients.some((i) => i.grams > 0) && all.kcal > 0;
   return (
     <>
@@ -100,7 +103,7 @@ function Edit({ r, setR, onSave }) {
         <div className="between"><h2>Ingredients</h2><small>grams, raw or dry</small></div>
         <div>{r.ingredients.map((i, k) => <div className="ing" key={k}><span><b>{i.name}</b>{i.line && <small>{i.line}</small>}{!i.grams && <small style={{ color: '#9C3B22' }}> How much?</small>}</span><input className="in" inputMode="decimal" aria-label={`Grams of ${i.name}`} value={i.grams || ''} onChange={(e) => ing(k, { grams: num(e.target.value) || 0 })} /><button className="icon" style={{ width: 44 }} aria-label={`Remove ${i.name}`} onClick={() => up({ ingredients: r.ingredients.filter((_, j) => j !== k) })}>✕</button></div>)}</div>
         <label className="f">Add an ingredient<input type="search" value={q} placeholder="Toor dal, tomato, paneer" onChange={(e) => setQ(e.target.value)} /></label>
-        {q && <div className="chips">{searchIngredients(q).map((i) => <button key={i.name} onClick={() => { up({ ingredients: [...r.ingredients, { name: i.name, line: '', grams: 0, per100: i.per100 }] }); setQ(''); }}>{i.name}</button>)}{!searchIngredients(q).length && <small>Not in our {INGREDIENTS.length} yet. Try a simpler name.</small>}</div>}
+        {q && <div className="chips">{hits.map((i) => <button key={i.name} onClick={() => { up({ ingredients: [...r.ingredients, { name: i.name, line: '', grams: 0, per100: i.per100 }] }); setQ(''); }}>{i.name}</button>)}{!hits.length && <small>{ready ? 'Not in the food database. Try a simpler name.' : 'Getting the food database…'}</small>}</div>}
         {r.vague && <Note tone="warm"><b>The recipe doesn’t say how much oil.</b> Roughly, for the whole pot?</Note>}
         <div><h2>{r.vague ? 'Oil or ghee' : 'Extra oil or ghee'}</h2><div style={{ height: 6 }} /><Seg label="Oil or ghee" options={[[0, 'None'], [1, '1 tbsp'], [2, '2 tbsp'], [4, '4 tbsp'], [6, '6 tbsp']]} value={r.oilTbsp} onChange={(v) => up({ oilTbsp: v })} /></div>
         <div><h2>Portions</h2><small>Weigh the finished pot if you can. Water boils off, so cooked weight gives the truest portions.</small></div>

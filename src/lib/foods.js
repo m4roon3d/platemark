@@ -1,6 +1,7 @@
-// Built-in dishes, per one natural unit (a bowl, a slice, a piece). These are typical home or restaurant
-// portions, so they are estimates. Values: grams, kcal, protein, carbs, fat, fibre (g), sodium, iron,
-// calcium, vitamin C (mg), vitamin B12 (µg).
+// The quick list shown before anyone searches: name, cuisine, unit, grams, then old estimates that are only used
+// if core.json has nothing. The real values come from the food database (see scripts/build-foods.py).
+import CORE from '../data/core.json';
+import { NUTRIENTS } from './nutrition';
 const ROWS = `
 Dal tadka|Indian|katori|150|140|7|18|4.5|4.5|320|1.8|30|3|0|thali
 Phulka|Indian|piece|35|85|3|17|0.6|2.5|60|1|10|0|0|thali
@@ -55,7 +56,8 @@ Filter coffee with milk|Everyday|cup|150|75|2.5|9.5|2.8|0|35|0.1|90|0|0.3|empty
 const KEYS = ['kcal', 'protein', 'carbs', 'fat', 'fibre', 'sodium', 'iron', 'calcium', 'vitC', 'b12'];
 export const FOODS = ROWS.trim().split('\n').map((l) => {
   const [name, cuisine, unit, grams, ...r] = l.split('|');
-  return { name, cuisine, unit, grams: +grams, per: Object.fromEntries(KEYS.map((k, i) => [k, +r[i]])), art: r[KEYS.length], source: 'platemark' };
+  const known = CORE[name], per = known ? Object.fromEntries(NUTRIENTS.map((n, i) => [n.id, known[1][i]]).filter(([, v]) => v != null).map(([k, v]) => [k, (v * grams) / 100])) : Object.fromEntries(KEYS.map((k, i) => [k, +r[i]]));
+  return { name, cuisine, unit, grams: +grams, per, art: r[KEYS.length], source: 'platemark', src: known ? known[0] : 3 };
 });
 export const CUISINE_ART = { Indian: 'thali', Italian: 'pizza', Japanese: 'ramen', Mexican: 'tacos', Thai: 'curry', Lebanese: 'mezze', Chinese: 'steamer', Greek: 'salad', Vietnamese: 'pho', Korean: 'bibimbap', Ethiopian: 'injera', Spanish: 'paella' };
 export const artFor = (cuisine) => CUISINE_ART[cuisine] || 'mezze';

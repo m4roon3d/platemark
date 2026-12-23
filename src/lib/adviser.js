@@ -19,10 +19,10 @@ export function brief({ s, person, day, today, wish }) {
 export function ideasFromAi(d, avoid = [], left = null) {
   const seen = new Set();
   const all = (Array.isArray(d?.ideas) ? d.ideas : []).slice(0, 8).map((i) => ({
-    ...ground({ name: String(i?.name || '').slice(0, 80), cuisine: String(i?.cuisine || 'Everyday').slice(0, 20), unit: String(i?.unit || 'serving').slice(0, 20), qty: 1, grams: num(i?.grams_per_unit), per: cleanPer(i?.per_unit), source: 'idea', maybe: [] }),
+    ...ground({ name: String(i?.name || '').slice(0, 80), cuisine: String(i?.cuisine || 'Everyday').slice(0, 20), unit: String(i?.unit || 'serving').slice(0, 20), qty: 1, grams: num(i?.grams_per_unit), per: cleanPer(i?.per_unit), source: 'idea', maybe: [] }, (Array.isArray(i?.other_names) ? i.other_names : []).map(String)),
     why: String(i?.why || '').slice(0, 140), ingredients: (Array.isArray(i?.main_ingredients) ? i.main_ingredients : []).map(String).slice(0, 20),
   })).filter((i) => i.name && i.per.kcal > 0 && i.per.kcal < 3000 && !seen.has(i.name) && seen.add(i.name));
-  const safe = all.filter((i) => !contains([i.name, ...i.ingredients], avoid).length);
+  const safe = all.filter((i) => !contains([i.name, i.made || '', ...i.ingredients], avoid).length);
   if (!safe.length) throw new Error(all.length ? 'Every idea had something you avoid, so none are shown. Try asking for something more specific.' : 'No ideas came back. Try again.');
   return { ideas: safe.slice(0, 3).map((i) => ({ ...i, art: artFor(i.cuisine), fits: left == null ? null : i.per.kcal <= left })), dropped: all.length - safe.length };
 }

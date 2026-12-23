@@ -41,7 +41,7 @@ describe('medfolio', () => {
   it('refuses other files', () => { for (const t of ['x', '{}', '{"app":"other"}']) expect(() => readBackupFile(t)).toThrow(/isn’t a Repwise or medfolio backup/); });
 });
 describe('AI', () => {
-  it('swaps in our numbers for dishes we know, at the size seen', () => { const g = ground({ name: 'Dal Tadka', qty: 1, grams: 300, per: { kcal: 999, zinc: 2 } }); expect(g.per.kcal).toBe(280); expect(g.per.zinc).toBe(2); expect(g.checked).toBe(true); });
+  it('swaps in our numbers for dishes we know, at the size seen', () => { const g = ground({ name: 'Dal Tadka', qty: 1, grams: 300, per: { kcal: 999, zinc: 2 } }); expect(g.per.kcal).toBeCloseTo(2 * FOODS.find((f) => f.name === 'Dal tadka').per.kcal); expect(g.per.zinc).toBeGreaterThan(0); expect(g.checked).toBe(true); });
   it('drops junk and refuses non-food', () => { expect(() => itemsFromAi({ is_food: false })).toThrow(/No food/); expect(() => itemsFromAi({ items: [{ name: 'x', per_unit: { kcal: 'lots' } }] })).toThrow(); });
   it('sends the key in a header, never in the address, and explains a bad key', async () => { const f = vi.fn(async () => ({ ok: false, status: 400, json: async () => ({}) })); vi.stubGlobal('fetch', f); await expect(askGemini({ mode: 'text', text: 'egg', key: 'SECRET' })).rejects.toThrow(/didn’t accept your key/); expect(f.mock.calls[0][0]).not.toContain('SECRET'); expect(f.mock.calls[0][1].headers['x-goog-api-key']).toBe('SECRET'); vi.unstubAllGlobals(); });
 });

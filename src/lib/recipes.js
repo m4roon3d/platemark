@@ -1,4 +1,6 @@
-// Recipes: ingredients in grams, added up by code. Values are per 100 g, raw or dry, and are estimates.
+// Recipes: ingredients in grams, added up by code. Values are per 100 g, raw or dry, from USDA (ingredients.json);
+// the numbers in ROWS are only a fallback.
+import DATA from '../data/ingredients.json';
 import { cleanPer, totals } from './nutrition';
 const ROWS = `Toor dal/pigeon peas/arhar dal|343|22|63|1.5|15|17|5.2|130|0|0
 Moong dal/mung dal/split mung beans|347|24|63|1.2|16|15|6.7|132|5|0
@@ -47,8 +49,40 @@ Tofu/firm tofu|144|17|2.8|8.7|2.3|14|2.7|683|0.2|0
 Cashews/cashew nuts|553|18|30|44|3.3|12|6.7|37|0.5|0
 Peanuts|567|26|16|49|8.5|18|4.6|92|0|0
 Lemon juice/lime juice|22|0.4|6.9|0.2|0.3|1|0.1|6|39|0`;
+// Added later. Shared links always carry the numbers for these, so older versions of the app can read them.
+const MORE = `Urad dal/black gram
+Masoor dal/red lentils/red lentil
+Besan/gram flour/chickpea flour
+Semolina/rava/sooji/suji
+Ragi flour/finger millet flour/ragi
+Aubergine/eggplant/brinjal/baingan
+Cabbage
+Mushrooms/mushroom
+Cucumber
+French beans/green beans/beans
+Sweet potato
+Corn/sweetcorn/sweet corn
+Cream/heavy cream/double cream
+Green chilli/chilli/green chili
+Coriander leaves/cilantro/coriander
+Curry powder/garam masala/sambar powder
+Sesame seeds/til
+Almonds
+Rice noodles
+Egg noodles/noodles
+Soy sauce
+Fish sauce
+Minced lamb/minced mutton/keema/lamb mince
+Minced beef/ground beef/beef mince
+Pork
+Parmesan
+Mozzarella
+Raisins
+Honey
+Lettuce
+Spring onion/scallion/green onion`;
 const K = ['kcal', 'protein', 'carbs', 'fat', 'fibre', 'sodium', 'iron', 'calcium', 'vitC', 'b12'];
-export const INGREDIENTS = ROWS.split('\n').map((l) => { const [n, ...r] = l.split('|'), names = n.split('/'); return { name: names[0], names, per100: Object.fromEntries(K.map((k, i) => [k, +r[i]])) }; });
+export const INGREDIENTS = ROWS.split('\n').map((l) => { const [n, ...r] = l.split('|'), names = n.split('/'); return { name: names[0], names, per100: DATA[names[0]] || Object.fromEntries(K.map((k, i) => [k, +r[i]])), old: true }; }).concat(MORE.split('\n').map((l) => { const names = l.split('/'); return { name: names[0], names, per100: DATA[names[0]] }; }));
 const key = (s) => String(s).toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\b(fresh|raw|dry|dried|chopped|sliced|ripe|large|small|medium)\b/g, ' ').replace(/(\w{3,}?)(oes|s)\b/g, (m, a, b) => (b === 'oes' ? `${a}o` : a)).replace(/\s+/g, ' ').trim();
 const byKey = new Map(INGREDIENTS.flatMap((i) => i.names.map((n) => [key(n), i])));
 export const findIngredient = (name) => byKey.get(key(name)) || null;
