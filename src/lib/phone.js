@@ -2,6 +2,7 @@
 import { get, set, subscribe } from './store';
 import { anyOn, upcoming } from './reminders';
 import { codeIn } from './share';
+import { syncHealth } from './health';
 import { go } from '../ui';
 export const native = () => !!window.Capacitor?.isNativePlatform?.();
 // Always unpack { LocalNotifications } from this. A Capacitor plugin must never be what a promise resolves to:
@@ -30,8 +31,9 @@ export function startPhone() {
   if (!native()) return;
   const soon = () => { clearTimeout(timer); timer = setTimeout(syncReminders, 300); };
   subscribe(soon); if (get().people.some(anyOn)) soon();
+  syncHealth();
   const open = (url) => { const c = codeIn(url || ''); if (c) go(`get/${c}`); };
-  import('@capacitor/app').then(({ App }) => { App.addListener('appUrlOpen', (e) => open(e.url)); App.getLaunchUrl().then((r) => open(r?.url)); App.addListener('resume', () => { last = ''; if (get().people.some(anyOn)) soon(); }); }).catch(() => {});
+  import('@capacitor/app').then(({ App }) => { App.addListener('appUrlOpen', (e) => open(e.url)); App.getLaunchUrl().then((r) => open(r?.url)); App.addListener('resume', () => { last = ''; if (get().people.some(anyOn)) soon(); syncHealth(); }); }).catch(() => {});
   plugin().then(({ LocalNotifications: L }) => L.addListener('localNotificationActionPerformed', ({ notification: { extra } }) => { if (get().people.some((p) => p.id === extra?.pid)) set(() => ({ active: extra.pid })); go(['add', 'reminders'].includes(extra?.route) ? extra.route : ''); })).catch(() => {});
 }
 export async function shareText(text) {

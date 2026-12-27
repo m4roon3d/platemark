@@ -1,6 +1,6 @@
 {
   "name": "platemark",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,12 +11,14 @@
     "android": "vite build && cap sync android"
   },
   "dependencies": {
+    "@capacitor-community/speech-recognition": "^9.0.0",
     "@capacitor/android": "^9.2.1",
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.1",
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/local-notifications": "^9.0.1",
     "@capacitor/share": "^9.0.3",
+    "@capgo/capacitor-health": "^9.0.1",
     "@fontsource-variable/anek-latin": "^5.3.1",
     "@zxing/browser": "^0.1.5",
     "@zxing/library": "^0.21.3",
