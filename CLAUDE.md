@@ -15,6 +15,11 @@ React + Vite web app, wrapped for Android with Capacitor (iOS later). Always wri
 - `src/lib/reminders.js` decides, `src/lib/phone.js` schedules. On-time alarms only when the person has allowed them (check first, or the plugin opens Settings by itself); otherwise Android may be up to an hour late. 7 days ahead, and lock-screen text never mentions food eaten, weight or goals.
 - Never let a promise resolve to a Capacitor plugin (`async () => LocalNotifications`): it never settles on Android. Resolve to the module and unpack it.
 - `src/lib/links.js` reads Repwise and medfolio. Read-only. Fixtures in `src/test/fixtures` come from Repwise's own code; regenerate them if its format changes.
+- `src/lib/again.js`: log again (yesterday's meals, saved meals). Always through the Check screen, never straight into the log.
+- `src/lib/streak.js`: one missed day never breaks the run. No penalty, no reset, nothing to buy back.
+- `src/lib/portion.js`: the person's own katori, plate and glass. Only the sizes go to Gemini with a plate photo.
+- `src/lib/health.js`: Health Connect, read-only, for one person on the device. Half a workout's calories go on that day's goal, at most 400, carbs only. Not in backups. The app manifest removes every health permission except reading steps, exercise and active calories; keep it that way.
+- `src/lib/voice.js`: speech to text (plugin on Android, Web Speech in browsers). A spoken meal goes to Check like a typed one.
 - `src/lib/brand.js` and `src/lib/art.js` are generated artwork.
 
 ## Ship

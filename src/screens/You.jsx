@@ -5,8 +5,10 @@ import { show } from '../lib/nutrition';
 import { useDay } from './Main';
 import { testKey } from '../lib/online';
 import { anyOn } from '../lib/reminders';
-import { aiKey, dropLink, exportJson, importJson, linked, removePerson, saveAiKey, saveLink, set, updatePerson } from '../lib/store';
-import { Art, back, go, Head, Note } from '../ui';
+import { aiKey, dropHealth, dropLink, exportJson, importJson, linked, removePerson, saveAiKey, saveHealth, saveLink, set, updatePerson } from '../lib/store';
+import { GLASS, KATORI, PLATE, wareOf } from '../lib/portion';
+import { activityFromSteps, askHealth, healthAvailable, openHealthSettings, readHealth } from '../lib/health';
+import { Art, back, go, Head, Note, Seg } from '../ui';
 
 const native = () => !!window.Capacitor?.isNativePlatform?.();
 const local = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -30,6 +32,8 @@ export function You({ s, person }) {
       <main>
         <div className="list">
           <Row t="Details and goal" v="Change" onClick={() => go(`setup/${person.id}`)} />
+          <Row t="My katori, plate and glass" v={`${wareOf(person).katoriMl} ml katori`} onClick={() => go('ware')} />
+          <Row t="Health Connect" v={s.health?.pid === person.id ? 'Connected' : 'Not connected'} onClick={() => go('health')} />
           <Row t="Repwise and medfolio" v={on.length ? on.map((a) => APPS[a].name).join(' and ') : 'Not connected'} onClick={() => go('connections')} />
           <Row t="My recipes" v={s.recipes.length || 'None yet'} onClick={() => go('recipes')} />
           <Row t="Reminders" v={anyOn(person) ? 'On' : 'Off'} onClick={() => go('reminders')} />
@@ -109,6 +113,53 @@ export function Sources() {
         <p style={{ margin: 0 }}><b>Packaged foods.</b> <Out href="https://world.openfoodfacts.org">Open Food Facts</Out>, looked up online. Anyone can edit it. Open Database License.</p>
         <p style={{ margin: 0 }}><b>Gemini.</b> Only for a dish that none of these have. Those are marked as an AI estimate.</p>
         <Note><b>How exact is it?</b> No database knows how much oil went into your dinner, so treat a dish as a good estimate. Your own recipes, weighed, are the most accurate. Blank values are unknown, not zero.</Note>
+      </main>
+    </>
+  );
+}
+
+const ACT = ['Sitting', 'On and off', 'On my feet'];
+export function Ware({ person }) {
+  const w = wareOf(person), pick = (k) => (v) => updatePerson(person.id, { ware: { ...w, [k]: v } });
+  return (
+    <>
+      <Head title="Your katori, plate and glass" sub="Photos are measured against these, and Check offers amounts in them." />
+      <main>
+        <h2>Katori or bowl</h2><Seg label="Katori" options={KATORI} value={w.katoriMl} onChange={pick('katoriMl')} />
+        <h2>Plate</h2><Seg label="Plate" options={PLATE} value={w.plateCm} onChange={pick('plateCm')} />
+        <h2>Glass or tumbler</h2><Seg label="Glass" options={GLASS} value={w.glassMl} onChange={pick('glassMl')} />
+        <small>Not sure? Fill your katori with water from a measuring cup once. A plate is measured across, rim to rim.</small>
+      </main>
+    </>
+  );
+}
+
+export function HealthLink({ s, person }) {
+  const [msg, setMsg] = useState(null), [busy, setBusy] = useState(false), mine = s.health?.pid === person.id, other = s.health && !mine ? s.people.find((p) => p.id === s.health.pid) : null;
+  const tip = mine ? activityFromSteps(s.health.days) : null;
+  const connect = async () => {
+    setBusy(true); setMsg(null);
+    try {
+      const a = await healthAvailable();
+      if (!a.ok) { setMsg(['warm', a.why === 'web' ? 'Health Connect works in the Android app only.' : 'Health Connect isn’t available on this phone. On Android 13 or older, install Health Connect from the Play Store first.']); setBusy(false); return; }
+      if (!(await askHealth())) { setMsg(['warm', 'Steps weren’t allowed. You can allow them in Health Connect’s settings, then try again.']); setBusy(false); return; }
+      saveHealth({ pid: person.id, at: new Date().toISOString(), days: await readHealth() }); setMsg(['', 'Connected. Today shows your steps and workouts.']);
+    } catch { setMsg(['bad', 'Health Connect didn’t answer. Try again in a moment.']); }
+    setBusy(false);
+  };
+  return (
+    <>
+      <Head title="Health Connect" sub="Steps and workouts from your phone. platemark only reads them and never changes anything there." />
+      <main>
+        <span>A recorded workout adds half of the calories it burned to that day’s goal, up to 400 kcal, and regular workouts raise your protein goal. Steps are shown, and used to suggest your activity level.</span>
+        {other && <Note tone="warm">Connected for {other.name}. Health Connect belongs to this phone’s owner, so it’s used for one person only.</Note>}
+        {mine && <Note>Connected for {person.name}. Last read {new Date(s.health.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}.</Note>}
+        {tip && tip.level !== person.activity && <Note tone="warm"><b>Your last two weeks average {show(tip.avg, 'kcal')} steps a day,</b> which fits “{ACT[tip.level]}”. Your details say “{ACT[person.activity ?? 1]}”.<div className="chips" style={{ marginTop: 8 }}><button onClick={() => updatePerson(person.id, { activity: tip.level })}>Use {ACT[tip.level]}</button></div></Note>}
+        {!mine && <button className="btn" disabled={busy} onClick={connect}>{busy ? 'Asking Health Connect' : other ? `Use it for ${person.name} instead` : 'Connect Health Connect'}</button>}
+        {mine && native() && <button className="btn alt" onClick={() => openHealthSettings().catch(() => {})}>Health Connect settings</button>}
+        {msg && <Note tone={msg[0]}><span role="status">{msg[1]}</span></Note>}
+        {mine && <button className="link danger" style={{ justifySelf: 'start' }} onClick={() => dropHealth()}>Disconnect</button>}
+        <small>Disconnecting clears the steps platemark kept. To take away its access too, use Health Connect’s settings.</small>
       </main>
     </>
   );

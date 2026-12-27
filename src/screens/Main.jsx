@@ -5,6 +5,9 @@ import { addDays, amount, dayKey, MEALS, MICROS, NUTRIENTS, num, show, targets, 
 import { addWeight, linked, removeEntry, set, setDraft, setWater } from '../lib/store';
 import { review } from '../lib/adviser';
 import { dayGoal, goalsFor } from '../lib/week';
+import { repeatable } from '../lib/again';
+import { loggedDays, streak } from '../lib/streak';
+import { trainsByHealth, workoutBonus } from '../lib/health';
 import { artOf, Badge, Bar, Dish, go, Head, I, Icon, Note } from '../ui';
 
 export function useDay(s, person, date = dayKey()) {
@@ -12,9 +15,13 @@ export function useDay(s, person, date = dayKey()) {
   const own = s.weights[person.id] || [];
   const weights = [...(rep?.weights || []), ...own].sort((a, b) => a.date.localeCompare(b.date));
   const kg = weights.at(-1)?.kg ?? person.weightKg ?? latestWeight(rep);
-  const base = targets(person, { weightKg: kg, trains: trainsRegularly(rep, dayKey()) });
+  const health = s.health?.pid === person.id ? s.health.days : null, moved = health?.[date];
+  const base = targets(person, { weightKg: kg, trains: trainsRegularly(rep, dayKey()) || (!!health && trainsByHealth(health, dayKey())) });
   const log = s.log.filter((e) => e.pid === person.id), entries = log.filter((e) => e.date === date);
-  return { rep, med, weights, kg, log, entries, ...totals(entries), base, t: goalsFor(base, s.feasts[person.id], date), workout: rep?.workouts.find((w) => w.date === date), focus: foodFocus(med?.markers) };
+  // Recorded workouts add a little to the day's goal, and only to carbs: protein and fat hold steady.
+  const day = goalsFor(base, s.feasts[person.id], date), bonus = base.hasCalorieGoal ? workoutBonus(moved) : 0;
+  const t = bonus ? { ...day, kcal: day.kcal + bonus, carbs: Math.round((day.carbs + bonus / 4) / 5) * 5 } : day;
+  return { rep, med, weights, kg, log, entries, ...totals(entries), base, t, bonus, moved, workout: rep?.workouts.find((w) => w.date === date), focus: foodFocus(med?.markers) };
 }
 const POS = [[52, 243, 38], [147, 287, 38], [243, 287, 38], [338, 243, 38]];
 const COL = ['#5B2A86', '#E39B00', '#C8371F', '#2E7D4F'];
@@ -23,6 +30,7 @@ const nice = (d) => { const t = dayKey(); return d === t ? 'Today' : d === addDa
 export function Today({ s, person }) {
   const [date, setDate] = useState(dayKey()), [open, setOpen] = useState(null);
   const d = useDay(s, person, date), left = d.t.kcal - (d.sum.kcal || 0), glasses = s.water[person.id]?.[date] || 0;
+  const again = date === dayKey() ? repeatable(s.log, person.id, date) : [], run = streak(loggedDays(s.log, person.id), dayKey());
   const M = ['protein', 'carbs', 'fat', 'fibre'];
   const headline = d.t.hasCalorieGoal ? [show(Math.abs(left), 'kcal'), left >= 0 ? `kcal left of ${show(d.t.kcal, 'kcal')}` : 'kcal over today'] : [show(d.sum.kcal || 0, 'kcal'), 'kcal so far'];
   return (
@@ -41,16 +49,19 @@ export function Today({ s, person }) {
       <main>
         <div className="between"><button className="link" onClick={() => setDate(addDays(date, -1))}>Earlier</button><h2>{nice(date)}</h2><button className="link" disabled={date >= dayKey()} onClick={() => setDate(addDays(date, 1))}>Later</button></div>
         {d.workout && <Note tone="warm"><b>{d.workout.title}</b> in Repwise, {d.workout.sets} sets. Spread your protein across the rest of the day.</Note>}
+        {d.moved && (d.moved.steps != null || d.moved.workouts.length > 0) && <Note><b>{[d.moved.steps != null && `${show(d.moved.steps, 'kcal')} steps`, ...d.moved.workouts.map((w) => `${w.title}, ${w.minutes} min`)].filter(Boolean).join(', ')}</b>, from Health Connect.{d.bonus > 0 && ` ${d.bonus} kcal added to the day’s goal, half of what the workout burned.`}</Note>}
         <div className="list">
           {Object.entries(MEALS).map(([m, label]) => d.entries.filter((e) => e.meal === m).map((e) => (
             <div key={e.id}><button className="row" aria-expanded={open === e.id} onClick={() => setOpen(open === e.id ? null : e.id)}><Dish kind={artOf(e)} size={42} /><span className="grow"><b>{e.name}</b><small>{label}, {amount(e.qty, e.unit)}</small></span><span className="num">{show(e.per.kcal * e.qty, 'kcal')}</span></button>
               {open === e.id && <div className="between"><small>{['protein', 'carbs', 'fat'].map((k) => `${k} ${show(e.per[k] == null ? null : e.per[k] * e.qty)} g`).join(', ')}</small><button className="link danger" onClick={() => removeEntry(e.id)}>Remove</button></div>}</div>)))}
           {!d.entries.length && <p className="mut">Nothing on the plate yet. Scan it, say it or search for it.</p>}
         </div>
+        {again.length > 0 && <div className="list"><h2>Same as yesterday?</h2><div className="chips">{again.map((a) => <button key={a.meal} aria-label={`Log yesterday’s ${MEALS[a.meal].toLowerCase()} again: ${a.items.map((i) => i.name).join(', ')}`} onClick={() => { setDraft({ items: a.items, date, meal: a.meal }); go('check'); }}>{MEALS[a.meal]}, {show(a.kcal, 'kcal')} kcal</button>)}</div><small>Opens Check, so you can change amounts before it’s added.</small></div>}
         {(s.plan[date] || []).length > 0 && <div className="list"><h2>Planned</h2>{s.plan[date].map((p) => <div className="row" key={p.id}><Dish kind={artOf(p)} size={42} /><span className="grow"><b>{p.name}</b><small>{MEALS[p.meal]}, about {show(p.per.kcal * p.qty, 'kcal')} kcal</small></span><button className="pill" aria-label={`I ate ${p.name}`} onClick={() => { setDraft({ items: [p], date, meal: p.meal, planId: p.id }); go('check'); }}>Ate it</button></div>)}</div>}
         <button className="btn alt" onClick={() => go(`add/${date}`)}>Add food</button>
         {date === dayKey() && <button className="btn" onClick={() => go('ideas')}>What should I eat?</button>}
         <button className="row" onClick={() => go('nutrients')}><b className="grow">Vitamins and minerals</b><span className="mut">See today</span></button>
+        {run.thisWeek > 0 && <div className="streak"><div className="between"><h2>{run.run > 1 ? `${run.run} days logged in a row` : 'Logging this week'}</h2><small>{run.thisWeek} of the last 7 days</small></div><div className="dots" role="img" aria-label={run.week.map((x) => `${nice(x.date)} ${x.logged ? 'logged' : 'not logged'}`).join(', ')}>{run.week.map((x) => <i key={x.date} className={x.logged ? 'on' : ''} />)}</div><small>One missed day never breaks the run.</small></div>}
         <div className="between"><h2>Water</h2><small>{glasses} of 8 glasses</small></div>
         <div className="glasses">{Array.from({ length: 8 }, (_, i) => <button key={i} aria-label={`Glass ${i + 1}`} aria-pressed={i < glasses} onClick={() => setWater(date, glasses === i + 1 ? i : i + 1)}><svg aria-hidden="true" width="32" height="52" viewBox="0 0 38 62"><path d="M3 3h32l-4 56H7z" fill="#fff" stroke="#2A1438" strokeWidth="2.5" strokeLinejoin="round" />{i < glasses && <path d="M5.500 18h27l-2.600 38.500H8.200z" fill="#2F7FA3" />}</svg></button>)}</div>
       </main>

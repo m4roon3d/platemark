@@ -80,3 +80,11 @@ input::placeholder, textarea::placeholder { color: var(--mut); font-weight: 400;
 .spin { display: grid; place-items: center; text-align: center; gap: 14px; padding: 60px 20px; } .spin .dish { animation: r 6s linear infinite; } @keyframes r { to { transform: rotate(360deg); } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { .spin .dish { animation: none; } }
+
+.streak { display: grid; gap: 8px; }
+.dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.dots i { height: 12px; border-radius: 6px; background: var(--line); }
+.dots i.on { background: #2E7D4F; }
+.say { position: relative; display: block; }
+.say input { padding-right: 56px; }
+.say .icon { position: absolute; right: 4px; top: 2px; color: var(--ink); }

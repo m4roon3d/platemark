@@ -4,4 +4,6 @@
     <string name="title_activity_main">platemark</string>
     <string name="package_name">com.m4roon3d.platemark</string>
     <string name="custom_url_scheme">com.m4roon3d.platemark</string>
+    <!-- Shown by Health Connect when someone taps "Privacy policy" in its permission screen. -->
+    <string name="health_connect_privacy_policy_url">https://m4roon3d.github.io/platemark/privacy.html</string>
 </resources>

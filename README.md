@@ -2,7 +2,9 @@
 
 Eat everything. Know what's in it. A food diary for people who love every cuisine.
 
-- **Scan** a plate, a restaurant menu, a nutrition label or a barcode, or describe a meal in words.
+- **Scan** a plate, a restaurant menu, a nutrition label or a barcode, or describe a meal in words or out loud.
+- **Log again:** repeat yesterday's breakfast in one tap, or save a few foods as a meal.
+- **Your own sizes:** set your katori, plate and glass once. Photos are measured against them, and Check offers "½ katori".
 - **Check** portions and oil before anything is saved. When platemark knows the dish, its own numbers replace the AI's.
 - **Passport:** a badge for every cuisine you try.
 - **Plan:** plan meals for the week, share a feast out over the other days, and get a shopping list.
@@ -11,12 +13,13 @@ Eat everything. Know what's in it. A food diary for people who love every cuisin
 - **What should I eat?** Three ideas that fit your day and tastes. The app shows exactly what is sent to Gemini.
 - **Share:** send a recipe or a week's plan as a link. Everything is inside the link, so there's no server and no account.
 - **Reminders:** gentle nudges for meals and water in the Android app, or as calendar events from the web app. Off until you turn them on.
-- **Connections:** reads weight and workouts from Repwise, and vitamin, iron, sugar and cholesterol results from medfolio. It never writes to either.
+- **Connections:** reads weight and workouts from Repwise, vitamin, iron, sugar and cholesterol results from medfolio, and steps and workouts from Health Connect in the Android app. It never writes to any of them. A recorded workout adds half its calories to that day's goal, up to 400 kcal.
+- **Streak:** days logged in a row, where one missed day never breaks the run.
 
 Web app: https://m4roon3d.github.io/platemark/ · Android: Releases → "Android (latest)"
 
 ## Privacy
-Everything is stored on your device. There is no server, account or analytics. Two services are contacted, only when you use them: Google Gemini (photos and descriptions, with your own key) and Open Food Facts (barcodes and packaged foods). medfolio results are never sent anywhere. If you switch on food hints, Gemini gets a phrase such as "favour iron-rich food", with no results in it. Backups leave out the key and the connected apps' data.
+Everything is stored on your device. There is no server, account or analytics. Services are contacted only when you use them: Google Gemini (photos and descriptions, with your own key), Open Food Facts (barcodes and packaged foods) and your phone's or browser's speech service (when you say a meal). Health Connect steps stay on the phone. medfolio results are never sent anywhere. If you switch on food hints, Gemini gets a phrase such as "favour iron-rich food", with no results in it. Backups leave out the key and the connected apps' data, Health Connect included.
 
 ## Numbers
 About 10,000 foods are built in and work offline:
