@@ -15,6 +15,7 @@ Eat everything. Know what's in it. A food diary for people who love every cuisin
 - **Reminders:** gentle nudges for meals and water in the Android app, or as calendar events from the web app. Off until you turn them on.
 - **Connections:** reads weight and workouts from Repwise, vitamin, iron, sugar and cholesterol results from medfolio, and steps and workouts from Health Connect in the Android app. It never writes to any of them. A recorded workout adds half its calories to that day's goal, up to 400 kcal.
 - **Streak:** days logged in a row, where one missed day never breaks the run.
+- **Look and feel:** four themes (Classic, Thali, Passport and Ledger, with a dark Ledger) and free food photos of 12 cuisines, stored in the app. Switch photos off to see the drawings.
 
 Web app: https://m4roon3d.github.io/platemark/ · Android: Releases → "Android (latest)"
 
@@ -27,6 +28,8 @@ About 10,000 foods are built in and work offline:
 - **USDA FoodData Central** (Standard Reference 28 and FNDDS 2019-2020), public domain.
 - **Indian Nutrient Databank**: Vijayakumar A, Dubasi HB, Awasthi A, Jaacks LM. Curr Dev Nutr 2024;8(7):103790, CC BY. Changed here: frying oil and cooking losses are corrected, and implausible entries are left out.
 - **Our own standard recipes** for about 150 dishes, added up from USDA values (`scripts/world-dishes.txt`).
+
+Food photos in `public/food` are free under the Unsplash License; the photographers are credited in the app's Sources screen and in `src/lib/photos.js`.
 
 Rebuild with `scripts/build-foods.py`. Dishes are estimates, because oil and portions vary. Daily amounts are rounded from ICMR-NIN guidance for adults. Not medical advice.
 

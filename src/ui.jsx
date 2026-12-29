@@ -2,6 +2,7 @@ import React from 'react';
 import { ART } from './lib/art';
 import { CUTLERY } from './lib/brand';
 import { artFor, CUISINE_ART, FOODS } from './lib/foods';
+import { stockFor } from './lib/photos';
 
 export const go = (r, replace) => { if (replace) location.replace(`#/${r}`); else location.hash = `/${r}`; };
 export const afterSetup = { to: '' }; // where a new person was headed, such as a shared recipe
@@ -51,3 +52,9 @@ export const Stepper = ({ value, unit, onChange, step = 0.5, name }) => (
 );
 export const Bar = ({ value, goal, max }) => <div className="track"><div style={{ width: `${Math.min(100, ((value || 0) / goal) * 100)}%`, background: max ? (value > goal ? '#9C3B22' : '#5D5068') : '#2E7D4F' }} /></div>;
 export const Note = ({ children, tone = '' }) => <div className={`note ${tone}`}>{children}</div>;
+/** A food's picture: its stock photo when photos are on and one fits, otherwise the drawn dish. */
+export function Thumb({ e, photos, size = 42, shape = 'round' }) {
+  const p = photos ? stockFor(e) : null;
+  if (!p) return <Dish kind={artOf(e)} size={size} />;
+  return <img className={`thumb ${shape}`} src={p.src} alt="" width={size} height={size} loading="lazy" />;
+}

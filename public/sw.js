@@ -1,5 +1,5 @@
 // Opens offline. Pages come from the network first so updates arrive; built files never change once named.
-const C = 'platemark-1';
+const C = 'platemark-2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('platemark-') && k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

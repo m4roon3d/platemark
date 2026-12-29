@@ -4,7 +4,11 @@ import { addDays, cleanPer, dayKey } from './nutrition';
 import { cleanBuy, cleanRecipe } from './recipes';
 const KEY = 'platemark.v1', AI = 'platemark.gemini.key';
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3);
-const EMPTY = () => ({ v: 1, people: [], active: null, log: [], water: {}, weights: {}, links: {}, dishes: [], recipes: [], plan: {}, feasts: {}, shop: { done: [], extra: [] }, ai: { calls: 0, in: 0, out: 0 }, meals: [], health: null });
+const EMPTY = () => ({ v: 1, people: [], active: null, log: [], water: {}, weights: {}, links: {}, dishes: [], recipes: [], plan: {}, feasts: {}, shop: { done: [], extra: [] }, ai: { calls: 0, in: 0, out: 0 }, meals: [], health: null, look: { ...LOOK } });
+/** How the app looks on this device: one of four themes, food photos on or off, and a dark Ledger. */
+export const LOOK = { theme: 'classic', photos: true, dark: false };
+export const THEMES = ['classic', 'thali', 'passport', 'ledger'];
+const cleanLook = (l) => ({ theme: THEMES.includes(l?.theme) ? l.theme : LOOK.theme, photos: l?.photos !== false, dark: l?.dark === true });
 const str = (v, n) => String(v ?? '').slice(0, n);
 const arr = (v) => (Array.isArray(v) ? v : []);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -35,6 +39,7 @@ export function clean(raw) {
   out.ai = { calls: Number(r.ai?.calls) || 0, in: Number(r.ai?.in) || 0, out: Number(r.ai?.out) || 0 };
   out.meals = arr(r.meals).map(cleanMeal).filter(Boolean).slice(0, 100);
   out.health = cleanHealth(r.health, ids);
+  out.look = cleanLook(r.look);
   out.dishes = arr(r.dishes).filter((d) => d?.name).slice(0, 300).map((d) => ({ ...d, name: str(d.name, 80), per: cleanPer(d.per) })).filter((d) => d.per.kcal != null);
   return out;
 }
@@ -90,5 +95,6 @@ export const setFeast = (date, size) => set((s) => { const mine = { ...s.feasts[
 export const setShop = (fn) => set((s) => ({ shop: { ...s.shop, ...fn(s.shop) } }));
 export const addMeal = (name, items) => { const id = uid(); set((s) => ({ meals: [cleanMeal({ id, name, items }), ...s.meals.filter((m) => m.name !== name)].filter(Boolean) })); return id; };
 export const dropMeal = (id) => set((s) => ({ meals: s.meals.filter((m) => m.id !== id) }));
+export const setLook = (patch) => set((s) => ({ look: cleanLook({ ...s.look, ...patch }) }));
 export const saveHealth = (h) => set((s) => ({ health: cleanHealth(h, new Set(s.people.map((p) => p.id))) }));
 export const dropHealth = () => set(() => ({ health: null }));

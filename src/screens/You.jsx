@@ -5,10 +5,11 @@ import { show } from '../lib/nutrition';
 import { useDay } from './Main';
 import { testKey } from '../lib/online';
 import { anyOn } from '../lib/reminders';
-import { aiKey, dropHealth, dropLink, exportJson, importJson, linked, removePerson, saveAiKey, saveHealth, saveLink, set, updatePerson } from '../lib/store';
+import { aiKey, setLook, THEMES, dropHealth, dropLink, exportJson, importJson, linked, removePerson, saveAiKey, saveHealth, saveLink, set, updatePerson } from '../lib/store';
 import { GLASS, KATORI, PLATE, wareOf } from '../lib/portion';
 import { activityFromSteps, askHealth, healthAvailable, openHealthSettings, readHealth } from '../lib/health';
 import { Art, back, go, Head, Note, Seg } from '../ui';
+import { photoPage, STOCK } from '../lib/photos';
 
 const native = () => !!window.Capacitor?.isNativePlatform?.();
 const local = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -32,6 +33,7 @@ export function You({ s, person }) {
       <main>
         <div className="list">
           <Row t="Details and goal" v="Change" onClick={() => go(`setup/${person.id}`)} />
+          <Row t="Look and feel" v={LOOKS[s.look?.theme || 'classic'].name} onClick={() => go('look')} />
           <Row t="My katori, plate and glass" v={`${wareOf(person).katoriMl} ml katori`} onClick={() => go('ware')} />
           <Row t="Health Connect" v={s.health?.pid === person.id ? 'Connected' : 'Not connected'} onClick={() => go('health')} />
           <Row t="Repwise and medfolio" v={on.length ? on.map((a) => APPS[a].name).join(' and ') : 'Not connected'} onClick={() => go('connections')} />
@@ -112,7 +114,31 @@ export function Sources() {
         <p style={{ margin: 0 }}><b>Our recipes.</b> About 150 dishes the others don’t cover, such as bisi bele bath and laksa. We wrote a typical recipe for each and added up USDA values. They haven’t been tested in a lab.</p>
         <p style={{ margin: 0 }}><b>Packaged foods.</b> <Out href="https://world.openfoodfacts.org">Open Food Facts</Out>, looked up online. Anyone can edit it. Open Database License.</p>
         <p style={{ margin: 0 }}><b>Gemini.</b> Only for a dish that none of these have. Those are marked as an AI estimate.</p>
+        <p style={{ margin: 0 }}><b>Food photos.</b> Free under the <Out href="https://unsplash.com/license">Unsplash License</Out>, stored in the app so they work offline. {STOCK.map((p, i) => <React.Fragment key={p.id}>{i ? ', ' : ''}<Out href={photoPage(p)}>{p.alt.split(' with ')[0]}</Out> by {p.by}</React.Fragment>)}.</p>
         <Note><b>How exact is it?</b> No database knows how much oil went into your dinner, so treat a dish as a good estimate. Your own recipes, weighed, are the most accurate. Blank values are unknown, not zero.</Note>
+      </main>
+    </>
+  );
+}
+
+const LOOKS = {
+  classic: { name: 'Classic', about: 'The steel plate on yellow', swatch: 'linear-gradient(135deg, #F7B917 55%, #E4EAEE 55%)' },
+  thali: { name: 'Thali', about: 'Warm cream, a katori for each macro', swatch: 'linear-gradient(135deg, #FBF6EC 55%, #9C3B22 55%)' },
+  passport: { name: 'Passport', about: 'Meals as tickets, stamped by cuisine', swatch: 'linear-gradient(135deg, #2A1438 55%, #F7B917 55%)' },
+  ledger: { name: 'Ledger', about: 'Dense rows and numbers, for counting', swatch: 'linear-gradient(135deg, #fff 55%, #2A1438 55%)' },
+};
+export function Look({ s }) {
+  const l = s.look || {}, theme = l.theme || 'classic';
+  return (
+    <>
+      <Head title="Look and feel" sub="Change how platemark looks. Your log stays the same." />
+      <main>
+        <h2>Theme</h2>
+        <div className="looks">{THEMES.map((k) => <button key={k} aria-pressed={theme === k} onClick={() => setLook({ theme: k })}><i style={{ background: LOOKS[k].swatch }} /><b>{LOOKS[k].name}</b><small>{LOOKS[k].about}</small></button>)}</div>
+        <h2>Food photos</h2>
+        <Seg label="Food photos" options={[[true, 'Show'], [false, 'Hide']]} value={l.photos !== false} onChange={(v) => setLook({ photos: v })} />
+        <small>Free stock photos of dosa, sushi, pho, tacos and more, stored in the app. With photos hidden, you see the drawings.</small>
+        {theme === 'ledger' && <><h2>Dark mode</h2><Seg label="Dark mode" options={[[false, 'Light'], [true, 'Dark']]} value={l.dark === true} onChange={(v) => setLook({ dark: v })} /></>}
       </main>
     </>
   );
